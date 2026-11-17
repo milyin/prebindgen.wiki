@@ -12,6 +12,16 @@ The manager tracks GitHub issues/PRs and wiki updates, agent progress, resource 
 
 The monitored PR snapshot includes check/status results as well as the head revision. A failing rerun on the same head must wake the manager. Every PR waiting for Michael is reconciled against the [CI-before-review gate](Development-Process#ci-gate-for-the-human-review-queue); failed CI returns it to worker execution rather than leaving it in the review-ready queue.
 
+## Worker completion notifications
+
+Codex's approved **Stop** hook records a durable, project-scoped completion receipt containing metadata only. It requests an early run of the existing background project manager; a lightweight **script-only dispatcher checks every minute** to handle queued or busy handoffs without invoking a model. The manager is scheduled for the next gateway tick rather than waiting for the next half-hour occurrence. Gateway availability and current work can affect latency.
+
+Duplicate receipts are coalesced. If the manager is busy, receipts remain queued; a paused manager stays paused, and the normal budget gate still applies. The half-hour check remains a reconciliation fallback.
+
+The manager reads the native worker's final report, checks the relevant artifacts and CI/review state, and acknowledges only the receipts it actually handled. A Stop event can represent blocked or incomplete work; it does not certify success or waive Michael's approval.
+
+New or resumed Codex sessions load the configured hook. When updating an older session, preserve its native conversation and approved model/sandbox settings and resume only at a safe idle checkpoint. Review and trust only the intended completion hook, leaving Herdr's existing integration intact. Workers finish with a clear DONE/BLOCKED report; routine acknowledgment turns must not create notification loops.
+
 ## Recovery and continuity
 
 The cron scheduler is independent of this chat and of Herdr. It needs the Hermes gateway and a running machine. Closing a Herdr client does not stop server-owned worker processes; stopping the server does.

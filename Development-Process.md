@@ -4,6 +4,8 @@
 
 Hermes is the project manager. Project implementation and independent code review are delegated to Codex agents in Herdr tabs.
 
+Michael manually applies the **`hermes`** issue label to request work. On every management pass, read all open issues with that label and their full discussions. Give eligible labeled issues priority over work the manager selects independently. Do not add or remove this label to manufacture priority. Respect dependencies, safe checkpoints for running work, resource/budget limits, and the existing review/approval gates; explicitly report blocked manual requests rather than silently replacing them with discretionary work.
+
 1. Read the issue/PR discussion and relevant wiki decisions before selecting work.
 2. Search existing issues and PRs before creating a new item.
 3. Define a concrete scope, acceptance criteria, dependencies, and evidence requirements.
@@ -14,6 +16,7 @@ The default implementation model is `gpt-6.1-sol` with `xhigh` reasoning. A simp
 
 ## Implementation and verification
 
+- Every bounded worker assignment ends with an explicit **DONE** or **BLOCKED** report, actual test/artifact evidence, and the next required handoff. A completion hook wakes the background manager; workers need not wait for the next half-hour check. The manager verifies the report before continuing work; a notification is not proof of success. See [completion notifications](Operations#worker-completion-notifications).
 - Reproduce suspected bugs before changing behavior.
 - Make the smallest justified root-cause change and cover relevant sibling paths.
 - Exercise the real generated Rust/JNI/Kotlin boundary for JniGen features; unit tests alone are insufficient.
