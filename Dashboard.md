@@ -41,7 +41,7 @@ Last observed: **November 17, 2026, 16:49 UTC**. This is a periodically refreshe
 | Implementation worker | 🔵 Working | `sol-pr957-fix`, `gpt-6.1-sol` with `xhigh` reasoning. |
 | Adapter API investigator | 🔵 Working | `sol-audit959`, `gpt-6.1-sol` with `xhigh` reasoning; source-only while native/JVM validation is active. |
 | Independent reviewer | ⚪ Idle after review | `astra-pr957`, `gpt-6-astra`; report recorded on #957. |
-| Half-hour monitoring | 🔵 Enabled; first native management check active | Current cron execution and next scheduled run verified; gateway active and user-service linger enabled. Old timer tab remains retired. Worker recovery references refreshed after dispatch. |
+| Half-hour monitoring | 🟢 Enabled; first native check completed | Native management run completed and Discord delivery was read back. Next check scheduled; gateway active and user-service linger enabled. Old timer tab remains retired. A concurrent wiki-edit warning was investigated; the current page layout is verified. |
 | Herdr recovery | 🟢 Verified for server/workspace startup | Isolated start → reuse → stop → restart test passed. Interrupted worker/build continuation has not been tested by stopping production. |
 
 ## Recent completed work
