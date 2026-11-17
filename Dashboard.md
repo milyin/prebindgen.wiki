@@ -1,5 +1,18 @@
 # Dashboard
 
+## Needs Michael's attention
+
+Attention queue checked: **November 17, 2026, 17:06 UTC**.
+
+| Status | Item | Your action | Blocking? |
+| --- | --- | --- | --- |
+| 🟡 Assigned to you | [Issue #1: verify on deduplication](https://github.com/milyin/prebindgen/issues/1) | Review your existing assignment: conflicting captured definitions should fail rather than silently replace each other. Current-`develop` reproduction is still needed. | Open P1 issue; not a new approval request. |
+| 🟡 Decision requested | [Verification-evidence reuse](Discussions#reusing-verification-evidence) | Agree on which revision/environment changes require tests and benchmarks to be repeated. | Nonblocking process discussion. |
+| 🟡 Decision requested | [Worktree/artifact retention](Discussions#worktree-and-build-artifact-retention) | Agree on retention and evidence requirements before cleanup. | Nonblocking process discussion. |
+| 🟡 Decision requested | [Cheaper administrative models](Discussions#cheaper-models-for-bounded-administrative-work) | Discuss which bounded tasks may use a simpler model and what quality checks they need. | Nonblocking process discussion. |
+
+**PRs ready for your approval: none at this check.** [PR #957](https://github.com/milyin/prebindgen/pull/957) already has your approval for its published head. The correction must be published, verified in CI and reviewed by Astra before renewed approval is requested; there is no action for you on that follow-up yet.
+
 Release: **0.6.0**, from `develop`; compatibility/performance comparison: **0.5.1** on `main`.
 
 Last observed: **November 17, 2026, 16:49 UTC**. This is a periodically refreshed snapshot, not a live stream.
