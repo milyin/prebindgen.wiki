@@ -1,129 +1,95 @@
-# Install the milyin-hermes GitHub App
+# Connect your existing milyin-hermes App
 
-## Purpose and scope
+Start here after creating and installing `milyin-hermes`. The completed registration steps have been removed; numbering continues from step 4.
 
-`milyin-hermes` is Michael's account-wide Hermes bot identity and task-entry service. It is **not a prebindgen-specific App**. The first enabled project is `milyin/prebindgen`; additional repositories can be enabled later without registering a new bot.
+**Your immediate goal:** let Hermes and its Codex workers use the App's GitHub identity instead of your personal identity. Both will share this bot identity for now; their message signatures will distinguish them.
 
-The homepage is the account, not a project repository:
+The App is account-wide, with homepage `https://github.com/milyin`. The first project is `prebindgen`, but additional repositories can be enabled later.
 
-https://github.com/milyin
+**Mentions are deferred.** Leave webhook Active disabled. You do not need a webhook URL, receiver, relay, callback URL or Client Secret for this phase. The existing periodic manager can continue checking issues, PRs and CI without webhooks.
 
-Authenticate as the App installation so actions use the bot identity instead of Michael's personal identity. Repository selection controls access; the homepage does not grant access to repositories. Project-specific routing, worktrees, policies and approval queues remain separate.
+## 4. Download a private key
 
-## 1. Register the App
+Do this in your browser:
 
-Open [New GitHub App](https://github.com/settings/apps/new) under Michael's account.
+1. Open GitHub **Settings → Developer settings → GitHub Apps**.
+2. Click **Edit** next to `milyin-hermes`.
+3. Open **Credentials → Key pairs → New key**. If your settings show a **Private keys** section instead, use **Generate a private key** there.
+4. GitHub downloads a `.pem` file. Keep that file; GitHub does not retain a downloadable copy of the private key.
 
-### Basic information
+If you already downloaded this App's key, use that file instead of generating another one. Do not paste its contents into chat or upload it to the repository.
 
-| Field | Value |
+## 5. Put the key on the computer running Hermes
+
+The key must be available to the computer where Hermes and the Codex workers run. Downloading it on a different computer where you use your browser is not enough.
+
+Copy the PEM there using your normal secure file-transfer method. Then run the following on the **Hermes computer**, replacing `/path/to/downloaded-key.pem` with the actual location of the copied file:
+
+```sh
+install -d -m 700 "$HOME/.config/milyin-hermes"
+install -m 600 /path/to/downloaded-key.pem "$HOME/.config/milyin-hermes/private-key.pem"
+```
+
+These commands create a private directory and install a copy readable only by your account. They do not print the key. Keep it outside every Git repository.
+
+If you are unsure how to transfer the file, ask Hermes for help before copying anything. Do not send the key through this chat as a substitute.
+
+## 6. Give Hermes the App ID and the key's location
+
+On the App's GitHub settings page, copy **App ID**, not Client ID. The App ID is not a secret.
+
+Send Hermes a private chat message containing only:
+
+```text
+App ID: <the number shown in GitHub>
+Private-key file: <the path on the Hermes computer>
+```
+
+Send the file path, **not the PEM contents**. You do not need to find the installation ID or manually generate a token; Hermes can discover the installation after authenticating with the App ID and key.
+
+## 7. Check the installed permissions
+
+In the App settings, open **Permissions & events** and check the repository permissions below. If they already match, leave them unchanged.
+
+| Permission | Access |
 | --- | --- |
-| GitHub App name | `milyin-hermes` |
-| Description | `Hermes automation for Michael's GitHub account: issues, pull requests, code, CI follow-up, and task delegation through mentions.` |
-| Homepage URL | `https://github.com/milyin` |
+| Actions | Read and write — includes rerunning failed CI jobs/workflows |
+| Checks | Read-only |
+| Commit statuses | Read-only |
+| Contents | Read and write — branch/code pushes |
+| Issues | Read and write |
+| Pull requests | Read and write |
+| Workflows | Write — needed for fixes to `.github/workflows` files |
+| Metadata | Read-only |
 
-### Identifying and authorizing users
+Keep unrelated permissions at No access. If you change the permissions and GitHub requests approval for the installed App, approve the new grant for the intended repositories. Confirm that the installation includes `prebindgen`; add other repositories only when you want the bot to work there.
 
-| Field | Setting |
-| --- | --- |
-| Callback URL | Empty |
-| Expire user authorization tokens | Leave enabled; unused by installation authentication |
-| Request user authorization (OAuth) during installation | Disabled |
-| Enable Device Flow | Disabled |
+## 8. Let Hermes configure and verify the connection
 
-The bot should act as its installation, not request a user token that attributes actions to Michael. A Client Secret is not needed for installation-token authentication.
+After step 6, Hermes handles the technical setup. You do **not** need to write JWT/token scripts or run `gh auth login` as the bot.
 
-### Post installation
+Hermes will:
 
-Leave Setup URL empty and Redirect on update disabled. No browser onboarding flow is required.
+- Authenticate using the local key, discover the installation, and obtain renewable installation tokens without displaying them.
+- Configure scoped GitHub CLI and Git authentication for the manager and Codex workers, without replacing your personal global login or embedding tokens in Git remote URLs.
+- Configure bot commit attribution separately from push authentication.
+- Update or restart existing workers where needed: changing credentials for new processes does not automatically update an already-running worker.
+- Verify an API write and a temporary branch push under the bot identity, and read back their exact targets. Wiki authentication is checked separately rather than assumed to work.
+- Keep CI monitoring and repair available under the App's own permissions. Failed CI returns a queued PR to worker execution; green current-head CI and agent review are required before requesting your approval.
 
-### Webhook during initial registration
+If authentication or permissions fail, Hermes should report the blocker instead of silently publishing as you. The setup is complete only after both a manager action and a Codex-worker action are verified under the new identity.
 
-Leave Active disabled until a real receiver or relay endpoint and secret are configured. Do not enter a placeholder URL. Registration/authentication can be completed first, but mention-triggered task execution requires the event-handling integration described below.
+You still approve PRs before merge. Sharing the bot identity does not give either agent permission to bypass that requirement.
 
-## 2. Repository permissions
+## Later: mention-triggered tasks
 
-Use these permissions for the issue/PR/code and CI-repair role:
+No action is needed for mentions now. After identity/authentication works, webhook delivery, mention filtering and task routing can be configured as a separate step.
 
-| Permission | Access | Purpose |
-| --- | --- | --- |
-| Actions | **Read and write** | Read runs/jobs/logs and rerun failed workflows/jobs. Read-only access cannot perform the requested reruns. |
-| Checks | **Read-only** | Inspect check results from CI providers. The bot must not manufacture passing checks. |
-| Commit statuses | **Read-only** | Inspect status contexts used by CI integrations. |
-| Contents | **Read and write** | Read code, create branches, and push fixes. |
-| Issues | **Read and write** | Read/triage/create/update issues and post comments. |
-| Pull requests | **Read and write** | Create/update PRs, review, and discuss changes. |
-| Workflows | **Write** (the UI may label this Read and write) | Permit PR-based fixes to files under `.github/workflows`; this is separate from the Actions permission. |
-| Metadata | **Read-only** | Mandatory repository metadata access. |
+## References
 
-Leave unrelated repository, organization and account permissions at No access. Do not request Administration, secrets management or branch-protection bypass for this role.
-
-Actions write is for legitimate CI recovery, not deleting evidence or repeatedly rerunning a reproducible code defect. Changes to CI definitions must fix the cause; do not disable tests, weaken required checks or change protection rules just to make a PR green.
-
-Permissions alone do not enforce the human-approval policy: write-capable tokens may be capable of merging. Keep the manager's explicit human-approval gate and applicable repository protections in place.
-
-## 3. Installation visibility and repository selection
-
-Select **Only on this account** initially. This permits use across Michael's account; it does not mean the implementation is limited to one project.
-
-After Create GitHub App, choose Install App and install on Michael's account. Select **Only select repositories**, initially `prebindgen`, to keep the initial grant narrow. Later, add intended repositories to the installation and configure their project routing explicitly. Choosing a broader homepage is not a substitute for granting repository access.
-
-Installing directly into a different owner's account or an organization would require changing App visibility and obtaining that owner's installation approval.
-
-## 4. Private key and installation authentication
-
-Generate a private key in the App's credentials/private-key settings. Keep the PEM and any webhook secret in secure credential storage, not in repository configuration or documentation.
-
-The authentication integration needs the App ID, installation ID and private key. It should mint and refresh short-lived installation tokens and scope work to the intended repository. Do not replace Michael's global personal `gh` login or silently fall back to personal credentials when App authentication fails.
-
-Verify the bot identity on a real API write and on a test branch push before switching production publications to it. Verify wiki Git authentication separately; do not assume the normal repository permission also certifies the wiki path.
-
-## 5. Enable mentions and CI events
-
-Once the receiver is configured:
-
-1. Enable Active and enter the real HTTPS receiver/relay URL.
-2. Set a generated webhook secret and keep SSL verification enabled.
-3. Subscribe to the relevant events:
-   - **Issue comment** (`issue_comment`): issue comments and ordinary PR comments.
-   - **Pull request review comment** (`pull_request_review_comment`): inline PR review comments.
-   - **Pull request review** (`pull_request_review`): submitted review bodies.
-   - **Pull request** (`pull_request`): PR/head changes.
-   - **Workflow run** (`workflow_run`): GitHub Actions state changes.
-   - **Check run**, **Check suite**, and **Status** (`check_run`, `check_suite`, `status`): other check/status changes where applicable.
-4. Validate signatures and accept task commands only from the explicitly authorized owner/users.
-5. Verify the actual bot mention syntax after registration; route commands to the repository/project that produced the event rather than hard-coding prebindgen.
-6. Ignore bot-generated commands and deduplicate deliveries/comment edits before spending model tokens or starting work.
-7. Acknowledge accepted tasks, keep a durable assignment, run workers in named Herdr tabs, and report results on the originating issue/PR.
-
-A webhook event is a notification, not proof that a PR is currently ready. Read back its latest head and current checks before taking a review/merge decision. The periodic manager remains a reconciliation path if a webhook is delayed or missed.
-
-## 6. CI-before-human-review procedure
-
-The bot follows the [development procedure](Development-Process#ci-gate-for-the-human-review-queue):
-
-1. Before requesting Michael's review/approval, verify applicable CI and independent agent review on the exact latest head.
-2. Recheck every PR already waiting for Michael on each management pass and relevant CI event.
-3. If CI fails, remove ready-for-human-review status, record the failed checks and return the PR to a named worker for log inspection, correction and fresh CI.
-4. Pending or missing CI remains outside the ready queue; it is not a pass.
-5. Restore the PR to Michael's queue only after the latest head satisfies CI and review gates. Recheck again immediately before merge; Michael's explicit approval is still required.
-
-## 7. Acceptance checks before production use
-
-- A comment and a branch push are attributed to `milyin-hermes`, not Michael.
-- A mention from Michael in an enabled repository queues exactly one task and receives a response under the bot identity.
-- An unauthorized author's mention does not start work.
-- A CI-only change on the same PR head is detected even without a new commit/comment.
-- A failed queued PR returns to agent work; pending/failed CI never appears as ready for human approval.
-- The bot can read failed logs and rerun an appropriate failed job/workflow using its own installation token.
-- Adding another selected repository requires configuration/access changes, not a new App or a prebindgen-specific identity.
-
-## GitHub references
-
-- [Register a GitHub App](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/registering-a-github-app)
+- [Generate and manage an App private key](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/managing-private-keys-for-github-apps)
+- [Generate an installation token and discover the installation ID](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app)
 - [Choose App permissions](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/choosing-permissions-for-a-github-app)
-- [Authenticate as an installation](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/authenticating-as-a-github-app-installation)
-- [Workflow run API, including failed-job reruns](https://docs.github.com/en/rest/actions/workflow-runs#re-run-failed-jobs-from-a-workflow-run)
-- [Webhook events and payloads](https://docs.github.com/en/webhooks/webhook-events-and-payloads)
+- [CI-before-review procedure](Development-Process#ci-gate-for-the-human-review-queue)
 
 hermes/gpt-6.1-sol-900k

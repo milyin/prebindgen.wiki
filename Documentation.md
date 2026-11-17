@@ -13,7 +13,7 @@ Process, release requirements, and discussion proposals are maintained separatel
 
 ## Integration setup
 
-- [Install the milyin-hermes GitHub App](GitHub-App-Installation): account-wide identity, repository access, CI-repair permissions, and mention/event integration. Initial enabled project: prebindgen.
+- [Connect your existing milyin-hermes App](GitHub-App-Installation): human instructions starting at step 4—download/store the key, provide the App ID and key path, and let Hermes connect both manager and Codex workers. Mention handling is deferred.
 
 ## Proposals for discussion
 

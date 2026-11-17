@@ -36,7 +36,7 @@ On every manager check, and on relevant CI events:
 5. After corrections, verify the latest head's applicable CI and independent Astra review. Only then restore ready-for-human-review status and request Michael's review/approval of that head.
 6. Recheck the head, CI, review and explicit approval immediately before merging. Material changes after approval require renewed approval.
 
-CI-only state changes must be monitored even when the PR has no new commit or comment. Historical green runs and local test results do not certify a newer head or a later failing rerun. The [App installation guide](GitHub-App-Installation#2-repository-permissions) grants Actions write access for CI reruns and the separate Workflows permission for PR-based CI-definition fixes.
+CI-only state changes must be monitored even when the PR has no new commit or comment. Historical green runs and local test results do not certify a newer head or a later failing rerun. The [App connection guide](GitHub-App-Installation#7-check-the-installed-permissions) lists Actions write access for CI reruns and the separate Workflows permission for PR-based CI-definition fixes.
 
 A material change after approval requires renewed approval. Do not merge or enable auto-merge to bypass these gates. Read and respond to maintainer comments and review threads.
 
