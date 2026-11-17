@@ -1,37 +1,39 @@
 # Operations
 
-## Current health
-
-- GitHub repository access and wiki cloning, pushing, and remote read-back are verified.
-- Herdr is available and the manager can start and monitor Codex workers in dedicated tabs without taking the user's focus.
-- The configured Discord bot authenticates and the dedicated `prebindgen` project channel has been created and verified.
-- Storage pressure: warning on the system volume; the project volume has working capacity. No cleanup has been performed. Audit build artifacts before deleting anything.
-- Compute/memory: constrained for simultaneous native/JVM builds. Prefer serialized heavy builds and bounded agent concurrency.
-- Toolchain: Rust/Cargo and JVM/Gradle tools are present; downstream build compatibility has not yet been exercised.
+This page documents the operating process. Current health and execution status are on the [Dashboard](Dashboard).
 
 ## Monitoring policy
 
 Check every half hour. Prefer cheap deterministic checks; wake the manager model for changed state, completed or blocked workers, new maintainer feedback, health threshold crossings, and useful final-budget-window work. Avoid duplicate jobs, overlapping manager ticks and repetitive notifications.
 
-The half-hour timer is active in a dedicated Herdr tab. It remains running independently of the initiating terminal chat while that Herdr session and machine remain available. Token-free live collection and threshold/fingerprint helper checks passed; the first scheduled model-based management turn has not yet run. It is not installed as a boot service.
+Use a native Hermes cron job, not a long-lived timer tab. The monitor first checks the configured Herdr server and project workspace, starting the server headlessly and creating a project workspace if needed. A live but incompatible server is a blocker, not permission to stop or replace it.
 
 The manager tracks GitHub issues/PRs and wiki updates, agent progress, resource health and available model budget. It reports meaningful changes and blockers in the project Discord channel and keeps the plan current.
 
+## Recovery and continuity
+
+The cron scheduler is independent of this chat and of Herdr. It needs the Hermes gateway and a running machine. Closing a Herdr client does not stop server-owned worker processes; stopping the server does.
+
+After a server restart, inspect restored panes and recorded native agent session references before resuming work. Resume relevant unfinished conversations or reconstruct a focused assignment from issues, PRs and worktree state. Do not duplicate a worker that is already running, blindly replay prior commands, or assume an interrupted build/test completed.
+
+Test recovery in an isolated disposable Herdr session rather than stopping the production workers. Restarting Herdr cannot preserve the original processes after they have been terminated.
+
+## Budget and resources
+
+Pace useful work against the measured weekly reset and any shorter-window limits. Aim for approximately 5–10% remaining at the start of the last day, then use the remaining useful-work budget during the final hours. Pause or reduce dispatch when allowance is tight or visibility is unavailable. Do not burn tokens merely to exhaust a quota or assume paid overflow is available.
+
+Use bounded worker concurrency and serialize memory-heavy native/JVM builds when resources are constrained. Inspect old worktrees and build outputs before reclaiming anything; preserve unfinished source and required evidence.
+
 ## Communication and approval
 
-- This wiki: plan, assignments, decisions, progress and sanitized health.
+- [Dashboard](Dashboard): current plan, assignments, progress, blockers, readiness and health.
+- [Documentation](Documentation): process and release requirements; [Discussions](Discussions) holds proposals awaiting a decision.
 - Issues/PRs: work-specific discussion, review and approval.
 - Dedicated Discord project channel: manager updates, questions and alerts.
 - Terminal chat: direct instructions and discussion.
 
 Only Michael can approve a PR for merge. Required Astra review and passing latest-head CI remain additional gates. No billing changes or rate-limit-reset redemption without explicit permission.
 
-## Workflow improvements to discuss
-
-1. Keep periodic collection token-free and perform model-based management only when state changes or a budget-window milestone requires a decision.
-2. Reuse verified baseline artifacts and serialize expensive tests; repeat them when the tested revision or relevant environment changes, not merely because a new agent started.
-3. Audit old worktrees and build outputs before cleanup; retain unfinished source and relevant review evidence.
-
-Updated November 17, 2026.
+Workflow changes needing a decision belong under [Discussions](Discussions).
 
 hermes/gpt-6.1-sol-900k

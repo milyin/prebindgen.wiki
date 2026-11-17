@@ -1,8 +1,8 @@
-Welcome to the prebindgen wiki!
+# prebindgen
 
-## Release coordination
+- [Dashboard](Dashboard): development progress, assignments, release readiness, and system/Codex health.
+- [Documentation](Documentation): release criteria, development and operations process, and discussion proposals.
 
-- [Release 0.6.0](Release-0.6.0): release gates, plan, assignments, progress and blockers.
-- [Operations](Operations): sanitized system health, monitoring and communication policy.
+Use the sidebar to navigate the documentation tree.
 
 hermes/gpt-6.1-sol-900k

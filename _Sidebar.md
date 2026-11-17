@@ -1,0 +1,12 @@
+- [Home](Home)
+- [Dashboard](Dashboard)
+- [Documentation](Documentation)
+  - Release
+    - [0.6.0 criteria](Release-0.6.0)
+  - Process
+    - [Development process](Development-Process)
+    - [Operations](Operations)
+  - Discussion
+    - [Proposals and questions](Discussions)
+
+hermes/gpt-6.1-sol-900k
