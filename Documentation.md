@@ -11,6 +11,10 @@ Process, release requirements, and discussion proposals are maintained separatel
 - [Development process](Development-Process): issue selection, assignments, implementation, review, approval, and publication.
 - [Operations](Operations): half-hour cron, Herdr recovery, budget pacing, system-resource management, and communication.
 
+## Integration setup
+
+- [Install the milyin-hermes GitHub App](GitHub-App-Installation): account-wide identity, repository access, CI-repair permissions, and mention/event integration. Initial enabled project: prebindgen.
+
 ## Proposals for discussion
 
 - [Discussions](Discussions): workflow questions and proposed improvements awaiting a decision.

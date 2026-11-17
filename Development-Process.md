@@ -23,7 +23,20 @@ The default implementation model is `gpt-6.1-sol` with `xhigh` reasoning. A simp
 
 ## Review and merge gates
 
-Every PR requires independent `gpt-6-astra` review of its current head, passing applicable latest-head CI, and Michael's review and explicit approval before merge.
+Every PR requires independent `gpt-6-astra` review of its current head and passing applicable latest-head CI **before it is presented as ready for Michael's review/approval**, not merely before merge. Michael's explicit approval remains an additional merge gate.
+
+### CI gate for the human review queue
+
+On every manager check, and on relevant CI events:
+
+1. Fetch the exact latest head and current CI results for every PR waiting for Michael, including PRs already in the Dashboard attention queue or previously approved.
+2. If an applicable check fails, errors or times out, remove ready-for-human-review status immediately. Mark the PR **back in work**, record the failed check/log links, and resume or assign a named Codex worker to investigate and correct it. No approval request should remain outstanding as though the PR were ready.
+3. Read the failure logs and distinguish a reproducible defect from an infrastructure/transient failure. Fix the cause and push a correction, or rerun an appropriate failed job when justified; do not repeatedly rerun a known defect or disable tests to manufacture a pass.
+4. Pending, missing, cancelled or action-required CI is not passing. Keep the PR outside the review-ready queue, recover/investigate the run as appropriate, and ask Michael only for a genuine permission/decision blocker. A skipped or neutral result is acceptable only when explicitly justified as non-applicable, not as a substitute for required tests.
+5. After corrections, verify the latest head's applicable CI and independent Astra review. Only then restore ready-for-human-review status and request Michael's review/approval of that head.
+6. Recheck the head, CI, review and explicit approval immediately before merging. Material changes after approval require renewed approval.
+
+CI-only state changes must be monitored even when the PR has no new commit or comment. Historical green runs and local test results do not certify a newer head or a later failing rerun. The [App installation guide](GitHub-App-Installation#2-repository-permissions) grants Actions write access for CI reruns and the separate Workflows permission for PR-based CI-definition fixes.
 
 A material change after approval requires renewed approval. Do not merge or enable auto-merge to bypass these gates. Read and respond to maintainer comments and review threads.
 

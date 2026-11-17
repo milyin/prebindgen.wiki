@@ -10,6 +10,8 @@ Use a native Hermes cron job, not a long-lived timer tab. The monitor first chec
 
 The manager tracks GitHub issues/PRs and wiki updates, agent progress, resource health and available model budget. It reports meaningful changes and blockers in the project Discord channel and keeps the plan current.
 
+The monitored PR snapshot includes check/status results as well as the head revision. A failing rerun on the same head must wake the manager. Every PR waiting for Michael is reconciled against the [CI-before-review gate](Development-Process#ci-gate-for-the-human-review-queue); failed CI returns it to worker execution rather than leaving it in the review-ready queue.
+
 ## Recovery and continuity
 
 The cron scheduler is independent of this chat and of Herdr. It needs the Hermes gateway and a running machine. Closing a Herdr client does not stop server-owned worker processes; stopping the server does.

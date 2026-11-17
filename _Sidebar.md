@@ -6,6 +6,8 @@
   - Process
     - [Development process](Development-Process)
     - [Operations](Operations)
+  - Integration setup
+    - [milyin-hermes GitHub App](GitHub-App-Installation)
   - Discussion
     - [Proposals and questions](Discussions)
 
