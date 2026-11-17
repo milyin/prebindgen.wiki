@@ -17,8 +17,6 @@ The half-hour timer is active in a dedicated Herdr tab. It remains running indep
 
 The manager tracks GitHub issues/PRs and wiki updates, agent progress, resource health and available model budget. It reports meaningful changes and blockers in the project Discord channel and keeps the plan current.
 
-Private allowance/account information stays in private operational records. Public health is limited to general status and relevant impact. Never publish hostname, network address, local account names or filesystem paths, credentials, internal account IDs or other identifying infrastructure details.
-
 ## Communication and approval
 
 - This wiki: plan, assignments, decisions, progress and sanitized health.
