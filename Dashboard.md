@@ -2,15 +2,15 @@
 
 Release: **0.6.0**, from `develop`; compatibility/performance comparison: **0.5.1** on `main`.
 
-Last observed: **November 17, 2026, 16:45 UTC**. This is a periodically refreshed snapshot, not a live stream.
+Last observed: **November 17, 2026, 16:49 UTC**. This is a periodically refreshed snapshot, not a live stream.
 
 ## Development
 
 | Priority | Work | Current state | Assigned agent | Evidence / remaining work |
 | --- | --- | --- | --- | --- |
-| P0 | Result output composition | In progress; merge held | `codex/gpt-6.1-sol` | [PR #957](https://github.com/milyin/prebindgen/pull/957). Astra reported a potential reference-error mapper regression. The worker is developing regression coverage and a fix; its final verification report is pending. |
+| P0 | Result output composition | Correction and local verification in progress; merge held | `codex/gpt-6.1-sol` | [PR #957](https://github.com/milyin/prebindgen/pull/957). The worker reports reproduced reference-error mapper failures, a focused correction, and passing workspace and real C/Kotlin/JNI boundary checks; its MSRV/final verification and publication handoff remain pending. Local changes are not yet published; a patch is preserved for the publication handoff. |
 | P0 | End-to-end 0.5.1 replacement and performance baseline | Not started | Unassigned | Inventory consumer migration work and establish comparable downstream build/test/benchmark evidence. |
-| P0 | Adapter-author API gap audit | Ready for assignment | Unassigned | [Issue #959](https://github.com/milyin/prebindgen/issues/959), converted from [PR #902](https://github.com/milyin/prebindgen/pull/902), which is closed without merging. |
+| P0 | Adapter-author API gap audit | In progress: source-only investigation | `codex/gpt-6.1-sol` | [Issue #959](https://github.com/milyin/prebindgen/issues/959). Isolated audit at `develop` revision `4fbb86a112634a3e418b473b0c86a2ed66c712d2`; compare historical #902, merged #903, current contracts and pending #957. Gap matrix and recommendations pending; minimal-adapter execution remains unverified. No redesign or generator-code changes authorized. |
 | P1 candidate | Restore examples and verify real consumers | Backlog; release scope not yet decided | Unassigned | [Issue #955](https://github.com/milyin/prebindgen/issues/955). |
 | P1 candidate | Source API docs and callback argument ownership | Backlog; release scope not yet decided | Unassigned | [Issue #953](https://github.com/milyin/prebindgen/issues/953). |
 | P1 candidate | JNI lookup caching | Backlog; release scope not yet decided | Unassigned | [Issue #958](https://github.com/milyin/prebindgen/issues/958). |
@@ -37,8 +37,9 @@ Last observed: **November 17, 2026, 16:45 UTC**. This is a periodically refreshe
 | Codex access | Available | Ordinary model usage allowed by the latest account check. |
 | Codex budget | Managed; final-day phase | Live allowance checks available; no paid overflow assumed. |
 | Implementation worker | Working | `sol-pr957-fix`, `gpt-6.1-sol` with `xhigh` reasoning. |
+| Adapter API investigator | Working | `sol-audit959`, `gpt-6.1-sol` with `xhigh` reasoning; source-only while native/JVM validation is active. |
 | Independent reviewer | Idle after review | `astra-pr957`, `gpt-6-astra`; report recorded on #957. |
-| Half-hour monitoring | Enabled | Native Hermes cron installed; old timer tab removed. First native cron management smoke test was dispatched; its final result is not yet recorded here. |
+| Half-hour monitoring | Enabled; first native management check active | Current cron execution and next scheduled run verified; gateway active and user-service linger enabled. Old timer tab remains retired. Worker recovery references refreshed after dispatch. |
 | Herdr recovery | Verified for server/workspace startup | Isolated start → reuse → stop → restart test passed. Interrupted worker/build continuation has not been tested by stopping production. |
 
 ## Recent completed work
@@ -48,6 +49,7 @@ Last observed: **November 17, 2026, 16:45 UTC**. This is a periodically refreshe
 - Converted the historical codec proposal into investigation issue #959 and closed #902 without merging.
 - Obtained Astra review of #957 and assigned follow-up reproduction/fix work.
 - Replaced the timer tab with native half-hour cron and tested isolated headless Herdr recovery.
+- Started the isolated #959 source audit and recorded its scope on the issue; expensive builds remain serialized behind #957 validation.
 
 [Documentation](Documentation) · [Release criteria](Release-0.6.0) · [Discussion proposals](Discussions)
 
