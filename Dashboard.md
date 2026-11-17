@@ -16,7 +16,7 @@ Attention queue checked: **November 17, 2026, 17:31 UTC**.
 
 Release: **0.6.0**, from `develop`; compatibility/performance comparison: **0.5.1** on `main`.
 
-Last observed: **November 17, 2026, 17:31 UTC**. This is a periodically refreshed snapshot, not a live stream.
+Last observed: **November 17, 2026, 17:34 UTC**. This is a periodically refreshed snapshot, not a live stream.
 
 🟢 Healthy / verified · 🔵 In progress · 🟡 Pending / warning · 🔴 Blocked · ⚪ Not started / idle
 
@@ -26,7 +26,7 @@ Last observed: **November 17, 2026, 17:31 UTC**. This is a periodically refreshe
 | --- | --- | --- | --- | --- |
 | P0 | Result output composition | 🟢 Correction, CI and Astra review verified; 🟡 renewed approval pending | `codex/gpt-6.1-sol`; review `codex/gpt-6-astra` | [PR #957 current-head review/gates](https://github.com/milyin/prebindgen/pull/957#issuecomment-6955778182), head `5d169b15425af98d724784a8befe8eec3429e4e3`. Both reference-error mapper forms were reproduced and corrected. Stable/MSRV tests and Clippy, real C/Kotlin/JNI/Java boundaries, generated artifacts and docs checks passed locally; all six fresh CI checks pass. Astra reports no findings. Local leak detection and two read-only review reruns remain explicitly unclaimed. |
 | P0 | End-to-end 0.5.1 replacement and performance baseline | ⚪ Not started | Unassigned | Inventory consumer migration work and establish comparable downstream build/test/benchmark evidence. |
-| P0 | Adapter-author API gap audit | 🟢 Source-only report complete; 🔵 focused execution in progress | `codex/gpt-6.1-sol` | [Issue #959 findings/assignment](https://github.com/milyin/prebindgen/issues/959#issuecomment-6955669555). Audit at `develop` `4fbb86a112634a3e418b473b0c86a2ed66c712d2` identifies the external public minimal example, obsolete guide/README instructions and diagnostic context as remaining gaps. Existing private independent-adapter/callback/directional tests are being exercised; standalone public-example and corrected-#957 migration acceptance remain open. No redesign or generator-code changes authorized. |
+| P0 | Adapter-author API gap audit | 🟢 Source audit and seven focused tests complete; 🟡 public-example/docs acceptance open | `codex/gpt-6.1-sol` | [Issue #959 execution evidence](https://github.com/milyin/prebindgen/issues/959#issuecomment-6955849661), `develop` `4fbb86a112634a3e418b473b0c86a2ed66c712d2`. Seven selected tests passed, including three generated Rust programs compiled and run; four tests check rejection, directional metadata and callback resolution. These are private fixtures, not an external public adapter tutorial. The public example, obsolete guide/README instructions, occurrence diagnostics and corrected-#957 migration acceptance remain open. No redesign or generator-code changes were made. |
 | P1 candidate | Restore examples and verify real consumers | ⚪ Backlog; release scope not yet decided | Unassigned | [Issue #955](https://github.com/milyin/prebindgen/issues/955). |
 | P1 candidate | Source API docs and callback argument ownership | ⚪ Backlog; release scope not yet decided | Unassigned | [Issue #953](https://github.com/milyin/prebindgen/issues/953). |
 | P1 candidate | JNI lookup caching | ⚪ Backlog; release scope not yet decided | Unassigned | [Issue #958](https://github.com/milyin/prebindgen/issues/958). |
@@ -37,7 +37,7 @@ Last observed: **November 17, 2026, 17:31 UTC**. This is a periodically refreshe
 | --- | --- | --- |
 | Zenoh pipeline replacement | 🟡 Not yet verified | No completed release-baseline downstream verification recorded. |
 | No performance degradation | 🟡 Not yet verified | Comparable end-to-end benchmark evidence still required. |
-| Usable adapter-author API and documentation | 🟡 Concrete gaps identified; execution pending | #959 source audit is complete; a copyable public example, guide corrections and occurrence diagnostics remain open. Private test execution does not establish external author usability. |
+| Usable adapter-author API and documentation | 🟡 Partially verified; concrete gaps remain | #959 source audit and seven selected tests are complete, including three executed generated-Rust fixtures. A copyable public example, guide corrections and occurrence diagnostics remain open. Private fixture execution does not establish external author usability. |
 | PR #957 CI | 🟢 All six current-head checks pass | Verified at `5d169b15425af98d724784a8befe8eec3429e4e3`; the old head's passing checks are not reused. |
 | PR #957 review and approval | 🟢 Astra review complete; 🟡 Michael approval pending | Independent `gpt-6-astra` review reports no findings at the exact corrected head. Renewed human review/approval requested; no merge or auto-merge. |
 
@@ -53,7 +53,7 @@ Last observed: **November 17, 2026, 17:31 UTC**. This is a periodically refreshe
 | Codex access | 🟢 Available | Live account check permits ordinary model usage. |
 | Codex budget | 🔵 Managed; final-day phase | Useful focused work continues within measured allowance; no paid overflow assumed. |
 | Implementation worker | ⚪ Idle after handoff | `sol-pr957-fix`, `gpt-6.1-sol` with `xhigh` reasoning; tested patch published without extra implementation changes. |
-| Adapter API investigator | 🔵 Working | `sol-audit959`, `gpt-6.1-sol` with `xhigh` reasoning; focused execution and report addendum only. |
+| Adapter API investigator | ⚪ Idle after bounded execution | `sol-audit959`, `gpt-6.1-sol` with `xhigh` reasoning; report/addendum and seven retained passing test receipts verified. No implementation PR opened. |
 | Independent reviewer | ⚪ Idle after completed review | `astra-pr957`, `gpt-6-astra` with `xhigh` reasoning; no findings at corrected head, 43 focused tests passed, two additional runtime reruns blocked by read-only temporary-directory creation and covered only by inspected implementation logs. |
 | Half-hour monitoring | 🟢 Enabled and scheduled | Native job active with its next run scheduled; gateway active and user-service linger enabled. Old timer tab remains retired. |
 | Herdr recovery | 🟢 Verified for server/workspace startup | Earlier isolated start → reuse → stop → restart test passed. Current workers/session references remain live and recorded; production was not stopped. Interrupted worker/build continuation is not certified. |
@@ -65,7 +65,7 @@ Last observed: **November 17, 2026, 17:31 UTC**. This is a periodically refreshe
 - Converted the historical codec proposal into investigation issue #959 and closed #902 without merging.
 - Obtained Astra review of #957, reproduced its finding and published the tested correction; all six new-head CI checks pass and fresh Astra review has no findings. Renewed human approval is requested; no merge.
 - Replaced the timer tab with native half-hour cron and tested isolated headless Herdr recovery.
-- Completed #959's source-only gap audit and assigned bounded independent-adapter execution; no public-example implementation or generator redesign is claimed.
+- Completed #959's source audit and seven selected execution tests; three compile and run generated Rust. No public-example implementation, complete richer-contract verification or generator redesign is claimed.
 
 [Documentation](Documentation) · [Release criteria](Release-0.6.0) · [Discussion proposals](Discussions)
 
