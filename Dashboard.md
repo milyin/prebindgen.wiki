@@ -1,12 +1,12 @@
 # Dashboard
 
-Observed 2026-11-18T23:01:45.810491Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-18T23:42:15.052764Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
 | Priority | Action | Links |
 | --- | --- | --- |
-| Blocking | Review and explicitly approve head 25520b16c2e7ab18ec83b2c12c677ad45ff7215a if acceptable. | <a href="https://github.com/milyin/prebindgen/pull/963">PR &#35;963</a> |
+| — | Nothing requires attention. | — |
 
 ## Bot status
 
@@ -23,13 +23,13 @@ Observed 2026-11-18T23:01:45.810491Z. Cooldowns are measured at this snapshot.
 </tbody>
 </table>
 
-### capture-deduplication
+### zenoh-config-smoke
 
 <table>
 <tbody>
 <tr>
-<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>⚪ Idle · Compatibility patch and local tests complete<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/963">PR &#35;963</a></td>
-<td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>🟢 Complete · Exact-head independent review found no actionable issues<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/963#pullrequestreview-5966553162">Astra review</a></td>
+<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🔵 Working · Offline compiler probe passed; continuing the private Config JNI/Kotlin smoke<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6994953421">Issue &#35;955</a></td>
+<td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>⚪ Idle · Capture review complete; no Config review assigned<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/963#pullrequestreview-5966553162">Astra review</a></td>
 </tr>
 </tbody>
 </table>
@@ -38,15 +38,15 @@ Observed 2026-11-18T23:01:45.810491Z. Cooldowns are measured at this snapshot.
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Capture deduplication | 🟢 Ready | Five-file fix published against develop. The exact head passed all six hosted checks and independent Astra review; not merged. | <a href="https://github.com/milyin/prebindgen/issues/1">&#35;1</a> · <a href="https://github.com/milyin/prebindgen/pull/963">PR &#35;963</a> |
+| Capture deduplication | 🟢 Merged | Merged into develop as 43ead018 after six passing checks, independent exact-head Astra review and maintainer approval. Issue &#35;1 closed. | <a href="https://github.com/milyin/prebindgen/issues/1#issuecomment-6994888614">Issue &#35;1</a> · <a href="https://github.com/milyin/prebindgen/pull/963">PR &#35;963</a> |
 | Conversion diagnostics | 🟢 Merged | Exact-head approval, six passing CI checks and independent Astra review verified before merge. | <a href="https://github.com/milyin/prebindgen/pull/962">&#35;962</a> |
-| Zenoh Config smoke | 🔴 Blocked | Sandbox launcher failed before implementation; an offline compiler alternative needs worker-side verification. | <a href="https://github.com/milyin/prebindgen/issues/955">&#35;955</a> |
+| Zenoh Config smoke | 🔵 Working | Cached compiler compiled and ran a probe in the worker sandbox. Real generated JNI/Kotlin runtime checks continue on the pinned capture baseline. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6994953421">Issue &#35;955</a> |
 
 ## Release
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Pipeline replacement | 🟡 Incomplete | Capture producer and reader verified for the selected slice; JNI and SDK runtime pending. | <a href="https://github.com/milyin/prebindgen/issues/955">&#35;955</a> |
+| Pipeline replacement | 🟡 Incomplete | Capture producer and reader verified for the selected slice; generated JNI smoke is in progress on the pinned baseline, and both SDK runtimes are unverified. | <a href="https://github.com/milyin/prebindgen/issues/955">&#35;955</a> |
 | Performance | 🟡 Pending | Comparable end-to-end benchmarks are still required. | <a href="Release-0.6.0">Release criteria</a> |
 | Adapter-author API | 🟡 Partial | Public example and diagnostic context merged; broader runtime acceptance remains open. | <a href="https://github.com/milyin/prebindgen/issues/959">&#35;959</a> |
 
@@ -54,8 +54,9 @@ Observed 2026-11-18T23:01:45.810491Z. Cooldowns are measured at this snapshot.
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Project monitoring | 🔵 Active | Scheduled monitoring and budget validation succeeded; worker completion receipts are arriving. | — |
+| Project monitoring | 🔵 Active | Scheduled monitoring is active; the budget gate allows paced work. | — |
 | Activity observation | 🟢 Healthy | Live metadata observation verified at the snapshot; it is not a keyboard feed. | — |
+| Build storage | 🟢 Healthy | About 30 GiB free on the build volume at observation. | — |
 
 ## Work log
 
