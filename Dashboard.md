@@ -1,12 +1,12 @@
 # Dashboard
 
-Observed 2026-11-18T22:19:17.045354Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-18T23:01:45.810491Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
 | Priority | Action | Links |
 | --- | --- | --- |
-| — | Nothing requires attention. | — |
+| Blocking | Review and explicitly approve head 25520b16c2e7ab18ec83b2c12c677ad45ff7215a if acceptable. | <a href="https://github.com/milyin/prebindgen/pull/963">PR &#35;963</a> |
 
 ## Bot status
 
@@ -28,8 +28,8 @@ Observed 2026-11-18T22:19:17.045354Z. Cooldowns are measured at this snapshot.
 <table>
 <tbody>
 <tr>
-<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>⚪ Idle · Compatibility patch and local tests complete<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/1">&#35;1</a></td>
-<td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>🔵 Working · Reviewing the frozen compatibility patch<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/1">&#35;1</a></td>
+<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>⚪ Idle · Compatibility patch and local tests complete<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/963">PR &#35;963</a></td>
+<td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>🟢 Complete · Exact-head independent review found no actionable issues<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/963#pullrequestreview-5966553162">Astra review</a></td>
 </tr>
 </tbody>
 </table>
@@ -38,7 +38,7 @@ Observed 2026-11-18T22:19:17.045354Z. Cooldowns are measured at this snapshot.
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Capture deduplication | 🔵 Working | Local reader and proc-macro tests passed. The revision retains legacy filename handling and records exact group names in new captures. Independent review is underway; no PR or hosted CI result yet. | <a href="https://github.com/milyin/prebindgen/issues/1">&#35;1</a> |
+| Capture deduplication | 🟢 Ready | Five-file fix published against develop. The exact head passed all six hosted checks and independent Astra review; not merged. | <a href="https://github.com/milyin/prebindgen/issues/1">&#35;1</a> · <a href="https://github.com/milyin/prebindgen/pull/963">PR &#35;963</a> |
 | Conversion diagnostics | 🟢 Merged | Exact-head approval, six passing CI checks and independent Astra review verified before merge. | <a href="https://github.com/milyin/prebindgen/pull/962">&#35;962</a> |
 | Zenoh Config smoke | 🔴 Blocked | Sandbox launcher failed before implementation; an offline compiler alternative needs worker-side verification. | <a href="https://github.com/milyin/prebindgen/issues/955">&#35;955</a> |
 
