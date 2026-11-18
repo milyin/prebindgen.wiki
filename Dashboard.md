@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-18T19:06:04.296041Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-18T19:46:44.284270Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -17,8 +17,8 @@ Observed 2026-11-18T19:06:04.296041Z. Cooldowns are measured at this snapshot.
 <table>
 <tbody>
 <tr>
-<td><strong>astra-adapter961</strong><br>Model gpt-6.2-astra<br>⚪ idle · Adapter example review complete<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/961">&#35;961</a></td>
-<td><strong>sol-pr957-fix</strong><br>Model gpt-6.2-sol<br>⚪ idle · Result output fix merged<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/957">&#35;957</a></td>
+<td><strong>astra-adapter961</strong><br>Model gpt-6.2-astra<br>⚪ Idle · Adapter example review complete<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/961">&#35;961</a></td>
+<td><strong>sol-pr957-fix</strong><br>Model gpt-6.2-sol<br>⚪ Idle · Result output fix merged<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/957">&#35;957</a></td>
 </tr>
 </tbody>
 </table>
@@ -28,8 +28,8 @@ Observed 2026-11-18T19:06:04.296041Z. Cooldowns are measured at this snapshot.
 <table>
 <tbody>
 <tr>
-<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🔵 working · Reproduce conflicting capture records<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/1">&#35;1</a></td>
-<td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>⚪ idle · Diagnostics review complete<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/962">&#35;962</a></td>
+<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>⚪ Idle · Reproduced and fixed conflicting captures locally<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/1">&#35;1</a></td>
+<td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>🔵 Working · Review the staged fix and draft PR description<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/1">&#35;1</a></td>
 </tr>
 </tbody>
 </table>
@@ -38,7 +38,7 @@ Observed 2026-11-18T19:06:04.296041Z. Cooldowns are measured at this snapshot.
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Capture deduplication | 🔵 Working | Regression-first investigation on latest develop; no fix verified yet. | <a href="https://github.com/milyin/prebindgen/issues/1">&#35;1</a> |
+| Capture deduplication | 🔵 Working | Confirmed the old loader accepts conflicting records. The local fix passes three regressions, 20 unit tests and eight doctests. Independent review in progress; no PR yet. | <a href="https://github.com/milyin/prebindgen/issues/1">&#35;1</a> |
 | Conversion diagnostics | 🟢 Merged | Exact-head approval, six passing CI checks and independent Astra review verified before merge. | <a href="https://github.com/milyin/prebindgen/pull/962">&#35;962</a> |
 | Zenoh Config smoke | 🔴 Blocked | Sandbox launcher failed before implementation; an offline compiler alternative needs worker-side verification. | <a href="https://github.com/milyin/prebindgen/issues/955">&#35;955</a> |
 
@@ -54,7 +54,7 @@ Observed 2026-11-18T19:06:04.296041Z. Cooldowns are measured at this snapshot.
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Project monitoring | 🔵 Active | Scheduled monitor and budget check succeeded; the completion dispatcher is active. | — |
+| Project monitoring | 🔵 Active | Scheduled monitoring and budget validation succeeded; worker completion receipts are arriving. | — |
 | Activity observation | 🟢 Healthy | Live metadata observation verified at the snapshot; it is not a keyboard feed. | — |
 
 ## Work log
