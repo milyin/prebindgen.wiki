@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-18T20:25:07.182694Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-18T21:04:21.418553Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -28,8 +28,8 @@ Observed 2026-11-18T20:25:07.182694Z. Cooldowns are measured at this snapshot.
 <table>
 <tbody>
 <tr>
-<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🔵 Working · Correcting two valid-input cases found in review<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/1">&#35;1</a></td>
-<td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>🔴 Failed · Review complete; code and PR draft need changes<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/1">&#35;1</a></td>
+<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🟢 Complete · Corrections and local regression tests complete<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/1">&#35;1</a></td>
+<td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>🔵 Working · Reviewing the corrected patch and capture filename compatibility<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/1">&#35;1</a></td>
 </tr>
 </tbody>
 </table>
@@ -38,7 +38,7 @@ Observed 2026-11-18T20:25:07.182694Z. Cooldowns are measured at this snapshot.
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Capture deduplication | 🔵 Working | Independent review found false conflicts for groups sharing a prefix and distinct anonymous constants. Regression-first corrections are in progress; no PR yet. | <a href="https://github.com/milyin/prebindgen/issues/1">&#35;1</a> |
+| Capture deduplication | 🔵 Working | Corrections passed focused and package tests. Independent review is checking compatibility with existing capture filenames; no PR yet. | <a href="https://github.com/milyin/prebindgen/issues/1">&#35;1</a> |
 | Conversion diagnostics | 🟢 Merged | Exact-head approval, six passing CI checks and independent Astra review verified before merge. | <a href="https://github.com/milyin/prebindgen/pull/962">&#35;962</a> |
 | Zenoh Config smoke | 🔴 Blocked | Sandbox launcher failed before implementation; an offline compiler alternative needs worker-side verification. | <a href="https://github.com/milyin/prebindgen/issues/955">&#35;955</a> |
 
