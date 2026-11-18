@@ -26,6 +26,14 @@ These are proposals/questions, not approved process changes. Current progress an
 
 **Decision needed:** Identify suitable tasks and the quality checks required before expanding their use.
 
+## Tooling deployment follow-up
+
+**Status:** Activation is held at independent safety review; manager and completion dispatch remain paused.
+
+**Proposal:** Narrow privileged tooling boundaries before the next activation attempt rather than repeatedly extending the same repair cycle. Keep existing conversations, work and review evidence intact.
+
+**Decision needed:** Prefer a smaller control surface or authorize another bounded repair cycle. Passing unit checks alone does not clear the independent review gate.
+
 ## Identity separation
 
 Michael plans separate GitHub App identities for Hermes and Codex agents. Until that setup is ready, the [publishing signatures](Development-Process#publishing) distinguish agent-authored messages on the shared account.

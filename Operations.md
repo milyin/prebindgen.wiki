@@ -22,6 +22,16 @@ The manager reads the native worker's final report, checks the relevant artifact
 
 New or resumed Codex sessions load the configured hook. When updating an older session, preserve its native conversation and approved model/sandbox settings and resume only at a safe idle checkpoint. Review and trust only the intended completion hook, leaving Herdr's existing integration intact. Workers finish with a clear DONE/BLOCKED report; routine acknowledgment turns must not create notification loops.
 
+## Pane protection and Dashboard data
+
+Managed task tabs use two to four panes; four panes form a 2×2 grid. New background work preserves user focus and groups coder/reviewer by task.
+
+All automation control passes through the guarded tools. First attempted access to a zoomed pane starts the configurable cooldown, initially 300 seconds. Retries do not restart it; observed activity resets active timers. Unzoom requires expiry, healthy observation and positively safe idle state. Working, blocked or unclassified panes remain protected. A missing or stale observer is not permission to take over.
+
+The observer records metadata, not keys or terminal text. Available focus/layout/scroll signals do not detect every human keystroke; a final check/send race remains. This is not an atomic ownership lock.
+
+The deterministic Dashboard renderer owns tables, pane placement, zoom/timer indicators and dated log navigation. The prompt supplies validated facts only. Timer values are measured at the displayed snapshot time, not a live browser countdown. Preserve existing dated entries and link mentioned issues, PRs, reviews and documentation. See the [work-log index](Work-Log).
+
 ## Recovery and continuity
 
 The cron scheduler is independent of this chat and of Herdr. It needs the Hermes gateway and a running machine. Closing a Herdr client does not stop server-owned worker processes; stopping the server does.

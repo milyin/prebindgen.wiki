@@ -1,86 +1,82 @@
 # Dashboard
 
+Observed 2026-11-18T09:52:08.557830Z. Cooldowns are measured at this snapshot.
+
 ## Needs Michael's attention
 
-Attention queue checked: **November 17, 2026, 22:28 UTC**.
+| Priority | Action | Links |
+| --- | --- | --- |
+| Blocking | Choose tooling repair strategy | <a href="Discussions#tooling-deployment-follow-up">Deployment follow-up</a> |
 
-| Status | Item | Your action | Blocking? |
-| --- | --- | --- | --- |
-| 🟡 Review / approval requested | [Diagnostics PR #962](https://github.com/milyin/prebindgen/pull/962) | Review and explicitly approve head `cd03795d10938dfcd4239756ed3d6ce997c17403` if acceptable. All six current-head CI checks passed; independent Astra review found no actionable code issues. | Blocks this PR's merge; no merge or auto-merge without approval. |
-| 🟡 Decision requested | [Verification-evidence reuse](Discussions#reusing-verification-evidence) | Agree on which revision/environment changes require tests and benchmarks to be repeated. | Nonblocking process discussion. |
-| 🟡 Decision requested | [Worktree/artifact retention](Discussions#worktree-and-build-artifact-retention) | Agree on retention and evidence requirements before cleanup. | Nonblocking process discussion. |
-| 🟡 Decision requested | [Cheaper administrative models](Discussions#cheaper-models-for-bounded-administrative-work) | Discuss which bounded tasks may use a simpler model and what quality checks they need. | Nonblocking process discussion. |
+## Bot status
 
-**PR approval queue: #962 remains ready for Michael's review.** Its exact unchanged head passed all six applicable checks when freshly rechecked this pass and has a published independent Astra review with no actionable code findings. No approval has been received and no merge is authorized. #961 and #957 are already merged; their approvals are resolved. The discussion items above remain optional, nonblocking decisions.
+🟢 healthy / complete · 🔵 active · 🟡 pending / warning · 🔴 blocked / failed · ⚪ not started / idle · ❔ unknown
 
-**Other upcoming PR approvals: none currently ready.** #959's broader runtime acceptance remains qualified. Under #955, the isolated capture producer/public-reader slice now passes: exact normalized features, file/stamp agreement and all three required signature/origin/uniqueness checks. The failed fixture run remains preserved. Sol is active on the separately scoped Config-only real-Zenoh JNI/Kotlin smoke boundary; no migration patch or new PR is published. Production JNI/SDK compatibility and comparable performance remain unverified.
+### result-output
 
-Release: **0.6.0**, from `develop`; compatibility/performance comparison: **0.5.1** on `main`.
+<table>
+<tbody>
+<tr>
+<td><strong>astra-adapter961</strong><br>Model GPT-6.2-Astra<br>⚪ Idle · Adapter example review<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/961">&#35;961</a></td>
+<td><strong>sol-pr957-fix</strong><br>Model GPT-6.2-Sol<br>⚪ Idle · Result output fix<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/957">&#35;957</a></td>
+</tr>
+</tbody>
+</table>
 
-Last observed: **November 17, 2026, 22:28 UTC**. This is a periodically refreshed snapshot, not a live stream.
+### api-config-audit
 
-🟢 Healthy / verified · 🔵 In progress · 🟡 Pending / warning · 🔴 Blocked · ⚪ Not started / idle
+<table>
+<tbody>
+<tr>
+<td><strong>sol-audit959</strong><br>Model GPT-6.2-Sol<br>⚪ Idle · Config smoke blocked<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">&#35;955</a></td>
+<td><strong>astra-diagnostics959</strong><br>Model GPT-6.2-Astra<br>⚪ Idle · Diagnostics review<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/962">&#35;962</a></td>
+</tr>
+</tbody>
+</table>
+
+### bot-tooling
+
+<table>
+<tbody>
+<tr>
+<td><strong>sol-bot-tooling</strong><br>Model GPT-6.2-Sol<br>⚪ Idle · Final safety repairs<br>Unzoomed · Cooldown inactive<br><a href="Operations">Operations</a></td>
+<td><strong>astra-bot-tooling</strong><br>Model GPT-6.2-Astra<br>⚪ Idle · Deployment review<br>Unzoomed · Cooldown inactive<br><a href="Operations">Operations</a></td>
+</tr>
+<tr>
+<td><strong>sol-app-auth</strong><br>Model GPT-6.2-Sol<br>⚪ Idle · App verification<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/960">&#35;960</a></td>
+<td><strong>sol-bot-security</strong><br>Model GPT-6.2-Sol<br>🔵 Working · Recovery hardening<br>Unzoomed · Cooldown inactive<br><a href="Work-Log">Work log</a></td>
+</tr>
+</tbody>
+</table>
 
 ## Development
 
-| Priority | Work | Current state | Assigned agent | Evidence / remaining work |
-| --- | --- | --- | --- | --- |
-| P0 | Result output composition | 🟢 Merged after renewed approval, CI and Astra review | `codex/gpt-6.1-sol`; review `codex/gpt-6-astra` | [PR #957 merge receipt](https://github.com/milyin/prebindgen/pull/957#issuecomment-6956706323), merge `0848958152be47b6e25daae2f7c9a41ad84e9d57`. Reviewed head `5d169b15425af98d724784a8befe8eec3429e4e3` was unchanged when Michael approved it and all six checks were rechecked before merge. Astra reported no findings; no auto-merge was used. [#932](https://github.com/milyin/prebindgen/issues/932#issuecomment-6956734256) is closed as completed. Local leak detection and two read-only review reruns remain explicitly unclaimed. |
-| P0 | End-to-end 0.5.1 replacement and performance baseline | 🔵 Capture slice verified; Config JNI/Kotlin smoke active | `sol-audit959` / `codex/gpt-6.1-sol`, xhigh; tab `sol-config955` | [Verified #955 capture receipt](https://github.com/milyin/prebindgen/issues/955#issuecomment-6962878462). Generator `512390a3`, source `acd7d716`, unchanged Zenoh/ext `b86502b5`. Prior matching 423-node source/reader graphs and successful unstable source check are reused, not rerun. The one authorized reader-only correction/retry exited 0: twelve normalized declared features, file/stamp agreement, public `require_features`, three exact signatures and source-origin/uniqueness checks passed. Observed 307 items / 239 functions; only the three selected functions have exact signature checks. Manager verified native final/model, all 42 new and all 129 prior checksums, five actual source files, current capture hashes and unchanged protected heads/audit. Feature-guard tokens were returned but not compiled; no Config function was invoked by the capture reader. New clean SDK-pinned JNI `323b9492` worktree and standalone Config smoke assignment are prepared; fresh working state verified. No generator/production-source changes, downloads, permission expansion, broad suites or benchmarks. Complete pipeline replacement and comparable performance remain outstanding. |
-| P0 | Adapter-author example and documentation | 🟢 Bounded example/docs merged with all PR gates | `sol-audit959` / `codex/gpt-6.1-sol`, xhigh; review `astra-adapter961` / `codex/gpt-6-astra`, xhigh | [#961 merge receipt](https://github.com/milyin/prebindgen/pull/961#issuecomment-6958676459), merge `512390a315611a4428f2410dc231ad2d48e9aca1`. Michael approved reviewed head `172d751d3a1d50268ebc229e4bea8d3671f86f96`; all six applicable checks passed when freshly rechecked immediately before merge; Astra found no actionable issues. Runnable public-API external crate and current guide/README/root-error migration repair; no production generator/runtime changes. Real scalar/unit generated-Rust execution, explicit optional rejection, format, Clippy, warnings-denied emitted-program execution and 52 documentation-link/signature checks passed. Exact patch/index and five-file checksums verified before publication. Published-head example also executed with exit 0. Existing audit and evidence preserved. This is not complete #959 or release certification. |
-| P0 | Remaining adapter-author acceptance and occurrence diagnostics | 🟡 PR #962 ready for human review; CI and Astra passed | Implementation `sol-audit959` / `codex/gpt-6.1-sol`, xhigh; review `astra-diagnostics959` / `codex/gpt-6-astra`, xhigh | [PR #962](https://github.com/milyin/prebindgen/pull/962), head `cd03795d10938dfcd4239756ed3d6ce997c17403`, base `512390a315611a4428f2410dc231ad2d48e9aca1`. Exact handoff/index and final patch were verified before publication. 96 shared tests, focused C/JNI/Result regressions, format, Clippy, public example/emitted-Rust execution and selected generated-Rust builds passed; all 423 checked generated artifacts match baseline. [Independent Astra review](https://github.com/milyin/prebindgen/pull/962#pullrequestreview-5946357456) inspected the complete 18-file diff and actual source with no actionable code findings, independently checked the source/log/generated-artifact hashes and clearly attributed prior execution to Sol. The final nonblocking description finding was removed before opening the PR; no code changed. Native model/final report and signed evidence checksum verified, and all 18 source/58 retained log hashes freshly matched. All six latest-head CI checks passed when freshly checked at 20:49 UTC. Human approval and merge remain pending. #959 remains open; richer-runtime, downstream and benchmark limits remain. |
-| P1 | Conflicting captured definitions | 🟡 Unassigned; current-baseline reproduction pending | Unassigned | [Issue #1](https://github.com/milyin/prebindgen/issues/1). Fresh API read shows no assignee; removed the stale claimed assignment to Michael from the attention queue. |
-| P1 | Restore examples and verify real consumers | 🔵 Capture producer/reader passed; native/JVM slice in progress | `sol-audit959` / `codex/gpt-6.1-sol`, xhigh | [Issue #955](https://github.com/milyin/prebindgen/issues/955). Source compilation and real public capture-reader checks passed offline on the protected release/source tuple; original failing fixture evidence is retained. The standalone Config-only smoke must generate/compile Rust and Kotlin and exercise real Config construction, JSON5 parsing, distinct domain/binding errors and supported handle lifecycle against the exact newly built library. Only new smoke files are authorized in the isolated SDK-pinned JNI tree; production declarations and public callback/member/raw-interface policy remain untouched. Stop at the first concrete dependency/cache/API/sandbox blocker. Named fixture restoration, production signature/ownership/error compatibility and full downstream tests remain open. |
-| P1 candidate | Source API docs and callback argument ownership | ⚪ Backlog; release scope not yet decided | Unassigned | [Issue #953](https://github.com/milyin/prebindgen/issues/953). |
-| P1 candidate | JNI lookup caching | ⚪ Backlog; release scope not yet decided | Unassigned | [Issue #958](https://github.com/milyin/prebindgen/issues/958). |
+| Item | Status | Detail | Links |
+| --- | --- | --- | --- |
+| Result output and adapter example | 🟢 Merged | Reviewed and approved changes published. | <a href="https://github.com/milyin/prebindgen/pull/957">&#35;957</a> · <a href="https://github.com/milyin/prebindgen/pull/961">&#35;961</a> |
+| Diagnostics | 🟢 Approved | CI and independent review passed; merge queued. | <a href="https://github.com/milyin/prebindgen/pull/962">&#35;962</a> |
+| Zenoh Config smoke | 🔴 Blocked | Kotlin launcher unavailable in worker sandbox. | <a href="https://github.com/milyin/prebindgen/issues/955">&#35;955</a> |
+| Remaining authoring acceptance | 🟡 Open | Broader runtime acceptance remains. | <a href="https://github.com/milyin/prebindgen/issues/959">&#35;959</a> |
 
-## Release readiness
+## Release
 
-| Gate | Status | Evidence |
-| --- | --- | --- |
-| Zenoh pipeline replacement | 🟡 Capture slice verified; native/JVM/SDK acceptance incomplete | #955's isolated producer/public-reader slice passed with exact normalized features and all three requested signature/origin/uniqueness checks; source compilation and graph evidence are reused. The one reader-only correction preserves the original failure and every prior checksum. No feature-guard compilation, actual Config invocation, production JNI/SDK acceptance or benchmark is claimed from that slice. A Config-only native/JVM smoke is now active against SDK-pinned JNI `323b9492`; broader authoring/runtime/output/callback migration gaps and incomplete broad fetch remain explicit. |
-| No performance degradation | 🟡 Not yet verified | Comparable end-to-end benchmark evidence still required. |
-| Usable adapter-author API and documentation | 🟡 Supported-subset explanation mapped; diagnostics approval and broader acceptance open | #961's public example and guide/migration repairs are merged. #959's seven-area matrix remains qualified rather than an exhaustive third-adapter runtime run. The tested occurrence-context fix is [#962](https://github.com/milyin/prebindgen/pull/962), head `cd03795d1`; independent Astra code review found no actionable issues and all six applicable current-head CI checks passed. Michael's review/explicit approval is now requested. Broader runtime, release-wide downstream and performance certification remain unclaimed. |
-| PR #962 CI, review and approval | 🟡 CI/review passed; human approval requested | Exact head `cd03795d10938dfcd4239756ed3d6ce997c17403`. Fresh check this pass: Rust stable, Rust 1.85.0, boundaries, generated-boundaries, opaque-layouts and preview all passed. [Signed Astra review](https://github.com/milyin/prebindgen/pull/962#pullrequestreview-5946357456) has no actionable code findings. Full PR discussions and review threads read; no current-head human approval. Ready for Michael's review; no merge or auto-merge. Recheck every applicable check and the reviewed head before merge. |
-| PR #961 CI, review and approval | 🟢 Complete and merged | Reviewed head `172d751d3a1d50268ebc229e4bea8d3671f86f96`; six applicable CI checks freshly passed at merge. Independent [`gpt-6-astra`/xhigh review](https://github.com/milyin/prebindgen/pull/961#issuecomment-6957794591) found no actionable issues; Michael explicitly approved that unchanged head. Merge `512390a315611a4428f2410dc231ad2d48e9aca1` verified on both PR and `develop`; no auto-merge. Reviewed-head evidence is not a claim of separate post-merge or downstream verification. |
-| PR #957 CI | 🟢 Six reviewed-head checks passed and rechecked at merge | Verified at `5d169b15425af98d724784a8befe8eec3429e4e3`; no older-head result was substituted. This is merge-gate evidence, not release-wide downstream certification. |
-| PR #957 review and approval | 🟢 Complete and merged | Independent `gpt-6-astra` review reported no findings at the exact corrected head. Michael renewed approval of that head; merge `0848958152be47b6e25daae2f7c9a41ad84e9d57` was read back from both the PR and `develop`. No auto-merge. |
+| Item | Status | Detail | Links |
+| --- | --- | --- | --- |
+| Pipeline replacement | 🟡 Incomplete | Capture verified; JNI and SDK runtime pending. | <a href="https://github.com/milyin/prebindgen/issues/955">&#35;955</a> |
+| Performance | 🟡 Pending | Comparable end-to-end benchmarks required. | <a href="Release-0.6.0">Release criteria</a> |
+| Adapter-author API | 🟡 Partial | Example merged; broader acceptance open. | <a href="https://github.com/milyin/prebindgen/issues/959">&#35;959</a> |
 
-## System and Codex health
+## Health
 
-| Area | State | Observation |
-| --- | --- | --- |
-| System storage | 🟢 Healthy at observation | The earlier capacity warning is no longer present; no manager cleanup was performed in this check. |
-| Project storage | 🟢 Healthy | Working capacity available. |
-| Available memory | 🟢 Healthy at observation | Focused local builds are serialized; the independent review uses existing artifacts. |
-| GitHub and wiki | 🟢 Operational | App-authenticated PR publication and exact pushed SHA read back; wiki writes are verified after push. |
-| Shared App authentication | 🟢 Manager and Codex API/Git writes verified | [Worker verification receipt](https://github.com/milyin/prebindgen/issues/960#issuecomment-6957522313) independently read back with exact branch SHA and bot author/committer/actor. Personal login remains separate; mention/webhook handling is not part of this work. |
-| Discord | 🟡 Monitor read verified; direct fresh-text inspection unavailable this pass | Fresh monitor fetched recent project-channel messages; latest human message remains unchanged. Its wiki-link request and answer were inspected in recorded history. Direct message-text retrieval was blocked by unattended arbitrary-execution approval; no permissions were changed or restriction bypassed. Scheduled reports use native delivery. |
-| Codex access | 🟢 Available | Live account check permits ordinary model usage. |
-| Codex budget | 🔵 Managed; final-day phase | Useful focused work continues within measured allowance; no paid overflow assumed. |
-| Result implementation worker | ⚪ Idle after completed merge | `sol-pr957-fix`, `gpt-6.1-sol` with `xhigh` reasoning; tested correction published and merged. |
-| Capture-migration worker | 🔵 Active on bounded Config-only JNI/Kotlin smoke | Reused `sol-audit959`, native `gpt-6.1-sol`/`xhigh`, explicit `sol-config955` tab. Capture DONE/model, actual reader exit 0, all 42 new/129 prior checksums, five-file manifest/current captures and unchanged protected heads/audit verified. New isolated clean JNI `323b9492` worktree prepared beneath the existing writable scope. Separate explicit scratch/build roots, offline dependencies, serialized Rust/JVM execution, public-API-only smoke and first-concrete-blocker stop rule assigned; fresh working state verified and recovery references refreshed. No generator/production-consumer edits, permission expansion or publication authorized. Prior failed and successful evidence is preserved. |
-| Independent reviewer | ⚪ Done; exact-head diagnostics review published | `astra-diagnostics959`, `gpt-6-astra`/`xhigh`, isolated worktree at `cd03795d1`. Complete code review found no actionable issues; remaining description P3 was removed before publication. Signed evidence and native DONE/model verified; review published at the exact commit and read back. Existing logs/generated artifacts were checked rather than expensive builds repeated. Earlier #961 reviewer remains idle; no broader permissions. |
-| Half-hour monitoring | 🟢 Enabled and scheduled | Native job active with its next run scheduled; gateway active and user-service linger enabled. Old timer tab remains retired. |
-| Herdr recovery | 🟢 Verified for server/workspace startup | Earlier isolated start → reuse → stop → restart test passed. Current workers/session references remain live and recorded; production was not stopped. Interrupted worker/build continuation is not certified. |
+| Item | Status | Detail | Links |
+| --- | --- | --- | --- |
+| Activity observer | Stopped | Disabled pending safety review; configured cooldown 300 seconds. | — |
+| Codex workers | 🟢 Updated | 6.2 Sol and Astra with xhigh reasoning. | — |
+| Manager automation | 🟡 Paused | Manager and completion dispatch held at the safety gate. | — |
+| Tooling activation | 🔴 Blocked | Unit checks passed; independent safety review did not. | — |
 
-## Recent completed work
+## Work log
 
-- Published initial release coordination pages and verified wiki writes.
-- Created the dedicated Discord project channel.
-- Converted the historical codec proposal into investigation issue #959 and closed #902 without merging.
-- Merged #957 after Michael's renewed corrected-head approval, six passing CI checks rechecked immediately before merge, and independent Astra review with no findings. Verified the exact merge on `develop` and closed #932 as completed.
-- Replaced the timer tab with native half-hour cron and tested isolated headless Herdr recovery.
-- Completed #959's source audit and seven selected execution tests; three compile and run generated Rust. Merged the later public-API adapter example and guide repair as #961 after exact-patch/runtime verification, independent Astra review, Michael's explicit current-head approval and a fresh six-check CI recheck. No exhaustive richer-runtime verification or generator redesign is claimed. The subsequent supported-subset investigation is verified below; the targeted diagnostics implementation is now published on a branch pending PR/review gates.
-- Verified #959's supported-subset contract matrix and one new diagnostic-context reproduction at `512390a3`, preserving original audit and distinguishing inherited CI from actual new execution. Updated the issue checklist/status without closing it; assigned a narrow regression-first diagnostics fix. No exhaustive richer-runtime or release certification is claimed.
-- Verified the diagnostics implementation handoff, RED/GREEN receipts and all final source/log hashes; published exact head `cd03795d1` as #962. Local verification includes 96 shared tests, focused adapter/Result regressions, public generated-program execution and 423 unchanged checked generated artifacts. Fresh-context Astra reviewed all 18 files with no actionable code findings; the final description finding was addressed before opening the PR. The signed exact-head review is published and read back, and all six latest-head CI checks freshly passed. Michael's review/approval is requested; no merge or auto-merge.
-- Verified #955's source-only integration inventory and immutable revision matrix, all 102 source fingerprints and signed evidence bundle. Identified real dependency/API/output/callback migration gaps without substituting source inspection for execution. Prepared clean generator/source worktrees and continued with a narrow offline capture-producer/reader assignment; JNI/SDK compatibility and performance remain unverified.
-- Verified #955's first concrete execution blocker: targeted offline update exited 101 on enclosing-workspace discovery before dependency resolution. All 25 evidence-bundle checksums and actual source/reader files match; lock/build script and protected heads are unchanged. Authorized the same worker to add an isolated `[workspace]` boundary and retry once, without touching the parent or broadening scope. Compilation and capture-reader assertions remain unexecuted at this observation.
-- Verified the workspace retry's next blocker: exact pinned Zenoh checkout creation was denied by the worker's read-only default cache. All 21 new bundle checksums and original 25 hashes match; lock/build script/source handoff and protected heads remain unchanged. Manager used existing offline Git material and Cargo's own cache preparation to create the exact pinned checkout, read back its SHA/clean tracked state/ready sentinel, and confirmed source hashes unchanged. The cache-only invocation stopped at the lock-update guard, not a successful resolution/build. Resumed the same Sol worker for one newly authorized targeted retry; native working state, explicit tab and recovery references verified. Full downstream and benchmark gates remain open.
-- Verified the next targeted lock update passed with only the intended producer/macro replacements. Worker metadata stopped at denied registry-source unpacking; native BLOCKED/model evidence, all 28 current and 25/21 preserved checksums, actual four-file handoff and protected heads matched. Manager verified the exact cached archive, used Cargo-native offline locked metadata to materialize it, read back exit 0/default graph, matched the unpacked manifest to the archive and retained unchanged source hashes. The preceding broader offline fetch exited 101 on a missing package; it is not relabeled complete. Resumed Sol for conditional unstable/source and reader graph validation, source compilation and capture assertions; fresh native working state and recovery recorded. No compilation/runtime/performance claim yet.
-- Verified #955's successful unstable/source and reader metadata and source check, independently comparing all 423 production nodes/features/non-development edges with zero mismatches. Reader compiled but run exited 101 at an incorrect private-fixture literal-`default` expectation; original signature assertions did not execute. Confirmed the declared-feature normalization against actual release source/manifest/capture, preserved failed evidence, verified all 55 new and 25/21/28 prior checksums and five actual source files. Authorized a reader-only positive exact feature-set correction and one offline locked retry; fresh native Sol/xhigh working state and recovery snapshot verified. No generator/source/lock edits, downstream runtime or benchmark claim. #962 remains unchanged, six checks freshly passed, exact-head Astra review complete and human approval absent.
-- Verified #955's successful single reader-only retry: exact twelve normalized features, file/stamp agreement, public feature guard and all three signature/origin/uniqueness assertions passed. Native Sol/xhigh DONE, successful execution logs, 42 new and 129 preserved evidence checksums, actual five-file handoff/current capture hashes and protected heads/audit matched. Returned guard tokens were not compiled and source functions were not invoked. Preserved patch SHA-256 `66900f38810e348ee314565377396163a295640173e46f9664240ecc9cdeb455`. Assigned the next separate real-Zenoh Config JNI/Kotlin smoke in a clean SDK-pinned JNI worktree, without production API changes or downloads; worker active. #955 remains open and #962 still awaits Michael's unchanged-head approval after six fresh CI passes and exact-head Astra review.
+<a href="Work-Log">Work log index</a>
 
-[Documentation](Documentation) · [Release criteria](Release-0.6.0) · [Discussion proposals](Discussions)
-
-hermes/gpt-6.1-sol-900k
+Signed by hermes/gpt-6.1-sol-900k
