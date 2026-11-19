@@ -4,7 +4,7 @@
 
 Hermes is the coordinator, not the project developer. Trust agents to read their task, choose their plan and implement it from beginning to end. Hermes assigns goals, monitors results, helps with blockers and steers when necessary; it does not routinely repeat the investigation, implementation, tests or artifact-by-artifact verification already owned by the agents.
 
-Use the published [agent roles and reusable prompts](Agent-Prompts) for every implementation and code-review assignment. That page defines the agents, models, reasoning and both prompt templates. Fetch it before dispatch and identify the wiki revision used; local launch settings mirror the wiki policy.
+Use the published [agent roles and reusable prompts](Agent-Prompts) for every implementation and code-review assignment. That page defines the agents, models, reasoning and reusable prompt templates. Fetch it before dispatch and identify the wiki revision used; local launch settings mirror the wiki policy.
 
 Michael manually applies the **`hermes`** issue label to request work. On every management pass, read all open issues with that label and their full discussions. Give eligible labeled issues priority over work the manager selects independently. Do not add or remove this label to manufacture priority. Respect dependencies, safe checkpoints for running work, resource/budget limits, and the existing review/approval gates; explicitly report blocked manual requests rather than silently replacing them with discretionary work.
 
@@ -21,7 +21,7 @@ Managed task tabs contain two to four panes, with coder/reviewer grouped logical
 ## Implementation and verification
 
 - The implementer owns the issue end to end, including planning, implementation, tests, local-review requests, review fixes and PR publication. Do not split routine progress into manager-designed single-command assignments. Respect resource limits and safe checkpoints without abandoning task ownership.
-- The implementer requests local review using the wiki code-review template. If direct communication is unavailable, it supplies the filled request to Hermes, which relays it through guarded controls and returns the result without taking over the development work.
+- The implementer runs local review in its own native Codex sessions using the wiki code-review template and configured reviewer model. It does not manage terminal panes, contact a pane-assigned reviewer or wait for the coordinator to route routine local review. Pane controls, routing and monitoring remain coordinator-only and are not included in worker prompts.
 - Handoffs identify the actual state, relevant revision/PR, tests, review result and concrete support needed. A completion hook wakes the background manager; workers need not wait for the next 15-minute check. Hermes reads the report and verifies external PR/CI/review state, trusting agent-owned execution unless a contradiction or concrete failure calls for investigation. A notification alone is not proof of success. See [completion notifications](Operations#worker-completion-notifications).
 - Reproduce suspected bugs before changing behavior.
 - Make the smallest justified root-cause change and cover relevant sibling paths.
@@ -34,12 +34,12 @@ Managed task tabs contain two to four panes, with coder/reviewer grouped logical
 
 There are two separate agent review stages:
 
-1. **Implementer-requested local review before publication.** The implementer asks the local reviewer, addresses findings and obtains acceptance of the current candidate before pushing the branch and opening/updating the PR.
+1. **Implementer-owned local review before publication.** The implementer starts a separate native review session, addresses findings and obtains acceptance of the current candidate before pushing the branch and opening/updating the PR.
 2. **Coordinator-requested independent PR review after publication.** Hermes asks another agent/context, distinct from the implementer and the local reviewer, to review the exact published head and add its comments to the PR. Local acceptance does not satisfy this second stage.
 
 Use the [wiki review template and role table](Agent-Prompts) for both stages. Hermes assesses the significance of agent and human review comments and decides whether to propose the PR for Michael's review or request corrections. Record why optional suggestions are nonblocking; do not blindly require every suggestion or ignore a significant defect. Honor Michael's explicit requested changes or ask him to clarify.
 
-For corrections, use the short [address-review-comments template](Agent-Prompts#address-review-comments-prompt) in the original implementer's window/conversation whenever possible. Preserve its task context; if it is busy or human-controlled, wait for a safe checkpoint rather than reset it or start a duplicate fixer. Resume its saved conversation if its window is unavailable. Material changes need renewed applicable review. Every PR requires independent review of its current head, no unresolved blocking findings and passing applicable latest-head CI **before it is presented as ready for Michael's review/approval**. Michael's explicit approval remains an additional merge gate.
+For corrections, use the short [address-review-comments template](Agent-Prompts#address-review-comments-prompt) in the original implementer's window/conversation whenever possible. Preserve its task context; if it is busy or human-controlled, wait for a safe checkpoint rather than reset it or start a duplicate fixer. Resume a saved conversation only when that remains consistent with Michael's instructions. When Michael requests a clean start, create a fresh session from the issue, PR and preserved code/evidence instead of resuming the old conversation. Material changes need renewed applicable review. Every PR requires independent review of its current head, no unresolved blocking findings and passing applicable latest-head CI **before it is presented as ready for Michael's review/approval**. Michael's explicit approval remains an additional merge gate.
 
 ### CI gate for the human review queue
 
