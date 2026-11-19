@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-19T21:05:05.610374Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T21:26:14.368737Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -28,7 +28,7 @@ Observed 2026-11-19T21:05:05.610374Z. Cooldowns are measured at this snapshot.
 <table>
 <tbody>
 <tr>
-<td><strong>Implementer</strong><br>Model gpt-6.2-sol<br>🔵 Working · Checking the SDK-pinned Flat and JNI chain directly with Cargo<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7022165697">Composite blocker</a></td>
+<td><strong>Implementer</strong><br>Model gpt-6.2-sol<br>🔵 Working · Validating a fixed-array generator fix found by the pinned JNI Cargo check<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7022165697">Composite blocker</a></td>
 <td><strong>Independent PR reviewer</strong><br>Model gpt-6.2-astra<br>⚪ Idle · Unassigned; no new PR to review<br>Unzoomed · Cooldown inactive</td>
 </tr>
 </tbody>
@@ -47,13 +47,14 @@ Observed 2026-11-19T21:05:05.610374Z. Cooldowns are measured at this snapshot.
 | SDK Config caller migration | 🟡 Partial | Astra found no supported route to the injected closed handle in the pinned paths reviewed. Both SDKs clone Config for open and borrow it for scout. This was source review; Session and Scout were not executed. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
 | 0.5.1 Config comparator | 🟢 Passed | Isolated native build and both SDK JVM smoke tests passed. Tested public Config cases matched develop; only the injected internal closed-handle diagnostic differed. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
 | Retained callback example | 🟡 Pending | The Kotlin warnings-as-errors regression is fixed. On exact head 698d703, all six applicable hosted checks and independent Astra review passed. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964/checks">Hosted CI</a> · <a href="https://github.com/milyin/prebindgen/commit/698d703c0c86d45c626c0742532a373a8bf79402">Published fix</a> · <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5982932231">Exact-head Astra review</a> |
-| Java SDK local JNI composite | 🔴 Blocked | Gradle selected the patched local composite in a dry run but could not resolve Kotlin Multiplatform 1.9.0 offline. No JNI library was built and the Java Session test did not run. The direct Cargo check is in progress. | <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7019998593">Settings checkpoint</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7022165697">Gradle dry-run result</a> |
+| Java SDK local JNI composite | 🔴 Blocked | Gradle selected the patched local composite but could not resolve Kotlin Multiplatform 1.9.0 offline. No Java Session test ran. | <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7019998593">Settings checkpoint</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7022165697">Gradle dry-run result</a> |
+| SDK-pinned Flat and JNI Cargo check | 🔴 Blocked | Flat passed its locked offline check. A local fixed-array candidate advances JNI generation past ZenohId.bytes, but generation stops at the fallible keyexpr&#95;new&#95;try&#95;from constructor selector. Candidate validation is in progress. | <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> |
 
 ## Release
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Pipeline replacement | 🟡 Incomplete | The paired Config smoke passed. The patched Java/JNI composite is blocked on offline Gradle plugin resolution. Full C/JNI and SDK integration, Session/Scout runtime coverage, and comparable benchmarks remain open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7018646644">Source provenance</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7019998593">Pinned Java SDK settings check</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7022165697">Java composite blocker</a> |
+| Pipeline replacement | 🟡 Incomplete | Paired Config smoke passed. The pinned JNI build and Java composite remain blocked. Full C/JNI and SDK integration, Session and Scout runtime coverage, and comparable benchmarks remain open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7018646644">Source provenance</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7019998593">Pinned Java SDK settings check</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7022165697">Java composite blocker</a> |
 | Performance | 🟡 Pending | Comparable end-to-end benchmarks are still required. | <a href="Release-0.6.0">Release criteria</a> |
 | Adapter-author API | 🟡 Partial | Public example and diagnostic context merged; broader runtime acceptance remains open. | <a href="https://github.com/milyin/prebindgen/issues/959">&#35;959</a> |
 
@@ -63,7 +64,7 @@ Observed 2026-11-19T21:05:05.610374Z. Cooldowns are measured at this snapshot.
 | --- | --- | --- | --- |
 | Project monitoring | 🟢 Healthy | Scheduled coordination sees the verified release workspace. | — |
 | Activity observation | 🟢 Healthy | Activity observation is current for the release workspace. | — |
-| Build storage | 🟢 Healthy | Storage is sufficient. The interrupted native builds competed for memory; run memory-heavy builds one at a time. | — |
+| Build storage | 🟡 Warning | Build storage headroom is limited. Keep native builds serialized and preserve validation evidence. | — |
 | Worker dispatch | 🟢 Healthy | Separate native local and independent reviews completed for the current fixture PR. | <a href="Agent-Prompts#agent-selection">Agent roles</a> |
 
 ## Work log
