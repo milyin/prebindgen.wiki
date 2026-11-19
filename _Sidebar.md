@@ -1,6 +1,7 @@
 - [Home](Home)
 - [Dashboard](Dashboard)
 - [Work log](Work-Log)
+  - [2026-11-19](Work-Log-2026-11-19)
   - [2026-11-18](Work-Log-2026-11-18)
   - [2026-11-17](Work-Log-2026-11-17)
 - [Documentation](Documentation)
