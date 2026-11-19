@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-19T05:34:22.679883Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T05:36:55.932339Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -28,7 +28,7 @@ Observed 2026-11-19T05:34:22.679883Z. Cooldowns are measured at this snapshot.
 <table>
 <tbody>
 <tr>
-<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🔵 Working · Retrying the public Config capture reader with its corrected offline lock<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7000721363">Issue &#35;955 update</a></td>
+<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🔴 Blocked · Reader compiled; its fixture rejected the retained capture path<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7000721363">Issue &#35;955 update</a></td>
 <td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>⚪ Idle · Capture review complete; production JNI review not yet assigned<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/963#pullrequestreview-5966553162">Astra review</a></td>
 </tr>
 </tbody>
@@ -43,7 +43,7 @@ Observed 2026-11-19T05:34:22.679883Z. Cooldowns are measured at this snapshot.
 | Zenoh Config smoke | 🟢 Passed | All five private Config checks passed under -Xcheck&#58;jni on develop 43ead018 with fresh captures and the exact task-built library. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6996353844">Issue &#35;955 verification</a> |
 | Zenoh Flat dependencies | 🟢 Passed | The locked offline native-host metadata check passed on develop 43ead018 with all ten previously downgraded SDK pins retained. No production compilation was run. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6999568757">Issue &#35;955 verification</a> |
 | Production Config API map | 🟢 Complete | All seven operations mapped from source. Kotlin member and companion placement, raw-handle access and closed take behavior differ; exact SDK callers and runtime parity are not verified. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7000143279">Issue &#35;955 update</a> |
-| Production Flat and Config capture | 🟡 Partial | Locked offline Rust check passed and produced a fresh capture. The first reader did not compile; locked metadata now passes after correcting the isolated fixture lock. Reader assertions and guard compilation are pending. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7000721363">Issue &#35;955 update</a> |
+| Production Flat and Config capture | 🟡 Partial | Locked offline Flat check produced a fresh capture. The reader compiled after the lock correction, then stopped at its fixture path assertion; Config contract and guard checks did not run. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7000721363">Issue &#35;955 update</a> |
 
 ## Release
 
