@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-19T18:46:56.335844Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T19:10:10Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -32,7 +32,7 @@ No task tabs reported.
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Pipeline replacement | 🟡 Incomplete | The retained Flat and JNI patches apply to the exact SDK-pinned source trees. Paired Config smoke passed; the Java SDK probe stopped at Gradle plugin resolution. Full C/JNI and SDK integration, Session/Scout runtime coverage and comparable benchmarks remain open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7018646644">Source provenance</a> |
+| Pipeline replacement | 🟡 Incomplete | Retained Flat and JNI patches apply to the SDK pins. Paired Config smoke passed, and Foojay resolves in an isolated Gradle settings probe. Full C/JNI and SDK integration, Session/Scout runtime coverage and comparable benchmarks remain open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7018646644">Source provenance</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7019363655">Gradle settings probe</a> |
 | Performance | 🟡 Pending | Comparable end-to-end benchmarks are still required. | <a href="Release-0.6.0">Release criteria</a> |
 | Adapter-author API | 🟡 Partial | Public example and diagnostic context merged; broader runtime acceptance remains open. | <a href="https://github.com/milyin/prebindgen/issues/959">&#35;959</a> |
 
