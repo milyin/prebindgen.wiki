@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-19T17:03:54.513194Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T18:01:42.942390Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -32,7 +32,7 @@ No task tabs reported.
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Pipeline replacement | 🟡 Incomplete | Paired Config smoke passed. The production migration was interrupted before a verified result. Session and Scout lifecycle, full C/JNI and SDK integration, and comparable benchmarks remain open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
+| Pipeline replacement | 🟡 Incomplete | Paired Config smoke passed. Full C/JNI and SDK integration did not complete; the Java SDK probe stopped at Gradle plugin resolution. Session and Scout runtime coverage and comparable benchmarks remain open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7017556709">Production migration handoff</a> |
 | Performance | 🟡 Pending | Comparable end-to-end benchmarks are still required. | <a href="Release-0.6.0">Release criteria</a> |
 | Adapter-author API | 🟡 Partial | Public example and diagnostic context merged; broader runtime acceptance remains open. | <a href="https://github.com/milyin/prebindgen/issues/959">&#35;959</a> |
 
@@ -40,7 +40,7 @@ No task tabs reported.
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Project monitoring | 🟢 Healthy | Scheduled checks are running and the dedicated release workspace has a verified fresh binding. | — |
+| Project monitoring | 🟢 Healthy | Monitoring recovered after two preflight failures. The release workspace has a verified fresh binding; the current scheduled pass reached coordination. | — |
 | Activity observation | 🟢 Healthy | Activity observation is current for the release workspace. No managed worker panes are active. | — |
 | Build storage | 🟢 Healthy | Storage is sufficient. The interrupted native builds competed for memory; run memory-heavy builds one at a time. | — |
 | Worker dispatch | 🔴 Blocked | The managed launch path does not yet configure the required implementer-owned native review. No workers were started. | <a href="Agent-Prompts#agent-selection">Agent roles</a> |
