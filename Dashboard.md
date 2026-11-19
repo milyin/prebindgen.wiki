@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-19T09:41:54.350821Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T10:06:34.423940Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -28,8 +28,8 @@ Observed 2026-11-19T09:41:54.350821Z. Cooldowns are measured at this snapshot.
 <table>
 <tbody>
 <tr>
-<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🟢 Complete · Both pinned SDK Config slices compiled; native behavior untested<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7005397599">Issue &#35;955 update</a></td>
-<td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>🔵 Working · Reviewing the exact SDK Config caller patches<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7005397599">Issue &#35;955 update</a></td>
+<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🔵 Working · Running the isolated Config JNI build and JVM checkpoint<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7005908023">Issue &#35;955 review and runtime handoff</a></td>
+<td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>⚪ Idle · Static review of both exact Config caller patches passed<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7005908023">Issue &#35;955 review and runtime handoff</a></td>
 </tr>
 </tbody>
 </table>
@@ -44,13 +44,13 @@ Observed 2026-11-19T09:41:54.350821Z. Cooldowns are measured at this snapshot.
 | Zenoh Flat dependencies | 🟢 Passed | Locked offline native-host metadata passed on develop 43ead018 with the SDK pins retained. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6999568757">Issue &#35;955 verification</a> |
 | Config JNI candidate | 🟢 Complete | All seven operations emitted from the pinned Flat capture. The generated Kotlin module compiles; generated Rust and runtime are untested. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7004880853">Issue &#35;955 update</a> |
 | Production Flat and Config capture | 🟢 Passed | SDK-pinned Flat check, all ten public and raw Config checks, and the matching feature guard passed. Repeat handling and the negative guard case were not exercised. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7003012559">Issue &#35;955 verification</a> |
-| SDK Config caller migration | 🟡 Partial | Both pinned caller slices compiled after migration against the real generated module. Unchanged callers failed as expected. Public Config declarations and Java annotations were retained in the slices. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7005397599">Issue &#35;955 update</a> |
+| SDK Config caller migration | 🟡 Partial | Both migrated slices compiled and passed static Astra review. Source inspection predicts different closed-handle error text; runtime confirmation is pending. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7005908023">Issue &#35;955 review and runtime handoff</a> |
 
 ## Release
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Pipeline replacement | 🟡 Incomplete | Config migration compiled in isolation. Independent review, native and JVM execution against 0.5.1, and full C/JNI and SDK integration are still open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7005397599">Issue &#35;955 update</a> |
+| Pipeline replacement | 🟡 Incomplete | The candidate Config runtime checkpoint has started. A 0.5.1 runtime comparison and full C, JNI and SDK integration are still open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7005908023">Issue &#35;955 review and runtime handoff</a> |
 | Performance | 🟡 Pending | Comparable end-to-end benchmarks are still required. | <a href="Release-0.6.0">Release criteria</a> |
 | Adapter-author API | 🟡 Partial | Public example and diagnostic context merged; broader runtime acceptance remains open. | <a href="https://github.com/milyin/prebindgen/issues/959">&#35;959</a> |
 
