@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-19T19:33:48.019797Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T19:51:05.342990Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -12,7 +12,16 @@ Observed 2026-11-19T19:33:48.019797Z. Cooldowns are measured at this snapshot.
 
 🟢 healthy / complete · 🔵 active · 🟡 pending / warning · 🔴 blocked / failed · ⚪ not started / idle · ❔ unknown
 
-No task tabs reported.
+### PR &#35;964 Kotlin warning
+
+<table>
+<tbody>
+<tr>
+<td><strong>Implementer</strong><br>Model gpt-6.2-sol<br>🔵 Working · Address the Kotlin warnings-as-errors regression and obtain local review<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964#issuecomment-7010718745">Requested fix</a></td>
+<td><strong>Independent PR reviewer</strong><br>Model gpt-6.2-astra<br>⚪ Idle · Awaiting publication of the corrected head<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a></td>
+</tr>
+</tbody>
+</table>
 
 ## Development
 
@@ -26,7 +35,7 @@ No task tabs reported.
 | Production Flat and Config capture | 🟢 Passed | SDK-pinned Flat check, all ten public and raw Config checks, and the matching feature guard passed. Repeat handling and the negative guard case were not exercised. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7003012559">Issue &#35;955 verification</a> |
 | SDK Config caller migration | 🟡 Partial | Astra found no supported route to the injected closed handle in the pinned paths reviewed. Both SDKs clone Config for open and borrow it for scout. This was source review; Session and Scout were not executed. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
 | 0.5.1 Config comparator | 🟢 Passed | Isolated native build and both SDK JVM smoke tests passed. Tested public Config cases matched develop; only the injected internal closed-handle diagnostic differed. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
-| Retained callback example | 🔴 Blocked | All six hosted checks pass at cc01205. The tested Kotlin warnings-as-errors correction is preserved locally and still needs implementer-owned review. Once published, the correction needs fresh CI and independent Astra review. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964/checks">Hosted CI</a> · <a href="https://github.com/milyin/prebindgen/pull/964#issuecomment-7010718745">Requested fix</a> |
+| Retained callback example | 🔵 Working | All six hosted checks pass at cc01205. A fresh implementer is working from the retained Kotlin warning correction. It has not been published; the corrected head still needs passing CI and independent Astra review. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964/checks">Hosted CI</a> · <a href="https://github.com/milyin/prebindgen/pull/964#issuecomment-7010718745">Requested fix</a> |
 
 ## Release
 
@@ -41,9 +50,9 @@ No task tabs reported.
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
 | Project monitoring | 🟢 Healthy | Scheduled coordination sees the verified release workspace. | — |
-| Activity observation | 🟢 Healthy | Activity observation is current for the release workspace. No managed worker panes are active. | — |
+| Activity observation | 🟢 Healthy | Activity observation is current for the release workspace. | — |
 | Build storage | 🟢 Healthy | Storage is sufficient. The interrupted native builds competed for memory; run memory-heavy builds one at a time. | — |
-| Worker dispatch | 🔴 Blocked | The managed launch path does not yet configure the required implementer-owned native review. No workers were started. | <a href="Agent-Prompts#agent-selection">Agent roles</a> |
+| Worker dispatch | 🟢 Healthy | A fresh implementer started with native local review configured. The independent reviewer remains idle until publication. | <a href="Agent-Prompts#agent-selection">Agent roles</a> |
 
 ## Work log
 
