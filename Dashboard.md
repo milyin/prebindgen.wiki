@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-19T07:05:37.892704Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T07:45:35.824188Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -28,7 +28,7 @@ Observed 2026-11-19T07:05:37.892704Z. Cooldowns are measured at this snapshot.
 <table>
 <tbody>
 <tr>
-<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🔴 Blocked · Config capture passed; guard probe omitted host dependency path<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7002261229">Issue &#35;955 verification</a></td>
+<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🟢 Complete · Config feature guard compiled; Config-only JNI migration is next<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7003012559">Issue &#35;955 verification</a></td>
 <td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>⚪ Idle · Capture review complete; production JNI review not yet assigned<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/963#pullrequestreview-5966553162">Astra review</a></td>
 </tr>
 </tbody>
@@ -43,13 +43,13 @@ Observed 2026-11-19T07:05:37.892704Z. Cooldowns are measured at this snapshot.
 | Zenoh Config smoke | 🟢 Passed | All five private Config checks passed under -Xcheck&#58;jni on develop 43ead018 with fresh captures and the exact task-built library. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6996353844">Issue &#35;955 verification</a> |
 | Zenoh Flat dependencies | 🟢 Passed | Locked offline native-host metadata passed on develop 43ead018 with the SDK pins retained. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6999568757">Issue &#35;955 verification</a> |
 | Production Config API map | 🟢 Complete | All seven operations mapped from source. Kotlin member and companion placement, raw-handle access and closed take behavior differ; exact SDK callers and runtime parity are not verified. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7000143279">Issue &#35;955 update</a> |
-| Production Flat and Config capture | 🟡 Partial | SDK-pinned Flat check and all ten public and raw Config checks passed. No selected records repeated. The separate guard probe stopped at host proc-macro lookup. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7002261229">Issue &#35;955 verification</a> |
+| Production Flat and Config capture | 🟢 Passed | SDK-pinned Flat check, all ten public and raw Config checks, and the matching feature guard passed. Repeat handling and the negative guard case were not exercised. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7003012559">Issue &#35;955 verification</a> |
 
 ## Release
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Pipeline replacement | 🟡 Incomplete | Both SDK lockfiles agree on released Prebindgen 0.5.1 and the same 1.10.2 Flat/JNI pins. Production JNI, C and both SDK integrations remain unverified. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7002261229">Issue &#35;955 verification</a> |
+| Pipeline replacement | 🟡 Incomplete | Both SDK lockfiles agree on released Prebindgen 0.5.1 and the same 1.10.2 Flat/JNI pins. Production JNI, C and both SDK integrations remain unverified. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7003012559">Issue &#35;955 verification</a> |
 | Performance | 🟡 Pending | Comparable end-to-end benchmarks are still required. | <a href="Release-0.6.0">Release criteria</a> |
 | Adapter-author API | 🟡 Partial | Public example and diagnostic context merged; broader runtime acceptance remains open. | <a href="https://github.com/milyin/prebindgen/issues/959">&#35;959</a> |
 
