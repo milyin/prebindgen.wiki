@@ -1,12 +1,12 @@
 # Dashboard
 
-Observed 2026-11-19T20:16:36.132939Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T20:36:58.077386Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
 | Priority | Action | Links |
 | --- | --- | --- |
-| — | Nothing requires attention. | — |
+| Blocking | Review PR &#35;964 at 698d703 and explicitly approve it if satisfied. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> |
 
 ## Bot status
 
@@ -18,7 +18,7 @@ Observed 2026-11-19T20:16:36.132939Z. Cooldowns are measured at this snapshot.
 <tbody>
 <tr>
 <td><strong>Implementer</strong><br>Model gpt-6.2-sol<br>🟢 Complete · Kotlin warning fix passed local review and was published with coordinator assistance<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/commit/698d703c0c86d45c626c0742532a373a8bf79402">Published fix</a></td>
-<td><strong>Independent PR reviewer</strong><br>Model gpt-6.2-astra<br>🔵 Working · Reviewing the exact published head 698d703<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a></td>
+<td><strong>Independent PR reviewer</strong><br>Model gpt-6.2-astra<br>🟢 Complete · Independent Astra review passed on 698d703; verdict published<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5982932231">Exact-head Astra review</a></td>
 </tr>
 </tbody>
 </table>
@@ -35,7 +35,7 @@ Observed 2026-11-19T20:16:36.132939Z. Cooldowns are measured at this snapshot.
 | Production Flat and Config capture | 🟢 Passed | SDK-pinned Flat check, all ten public and raw Config checks, and the matching feature guard passed. Repeat handling and the negative guard case were not exercised. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7003012559">Issue &#35;955 verification</a> |
 | SDK Config caller migration | 🟡 Partial | Astra found no supported route to the injected closed handle in the pinned paths reviewed. Both SDKs clone Config for open and borrow it for scout. This was source review; Session and Scout were not executed. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
 | 0.5.1 Config comparator | 🟢 Passed | Isolated native build and both SDK JVM smoke tests passed. Tested public Config cases matched develop; only the injected internal closed-handle diagnostic differed. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
-| Retained callback example | 🟡 Pending | The warning correction passed Kotlin warnings-as-errors and separate local review. On published head 698d703, all six hosted checks passed at this snapshot. Independent Astra review is underway. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964/checks">Hosted CI</a> · <a href="https://github.com/milyin/prebindgen/commit/698d703c0c86d45c626c0742532a373a8bf79402">Published fix</a> |
+| Retained callback example | 🟡 Pending | The Kotlin warnings-as-errors regression is fixed. On exact head 698d703, all six applicable hosted checks and independent Astra review passed. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964/checks">Hosted CI</a> · <a href="https://github.com/milyin/prebindgen/commit/698d703c0c86d45c626c0742532a373a8bf79402">Published fix</a> · <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5982932231">Exact-head Astra review</a> |
 
 ## Release
 
@@ -52,7 +52,7 @@ Observed 2026-11-19T20:16:36.132939Z. Cooldowns are measured at this snapshot.
 | Project monitoring | 🟢 Healthy | Scheduled coordination sees the verified release workspace. | — |
 | Activity observation | 🟢 Healthy | Activity observation is current for the release workspace. | — |
 | Build storage | 🟢 Healthy | Storage is sufficient. The interrupted native builds competed for memory; run memory-heavy builds one at a time. | — |
-| Worker dispatch | 🟢 Healthy | Verified a separate native local review and started independent review in a distinct session. | <a href="Agent-Prompts#agent-selection">Agent roles</a> |
+| Worker dispatch | 🟢 Healthy | Separate native local and independent reviews completed for the current fixture PR. | <a href="Agent-Prompts#agent-selection">Agent roles</a> |
 
 ## Work log
 
