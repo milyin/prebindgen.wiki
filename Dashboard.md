@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-19T10:06:34.423940Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T10:27:47.930262Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -28,7 +28,7 @@ Observed 2026-11-19T10:06:34.423940Z. Cooldowns are measured at this snapshot.
 <table>
 <tbody>
 <tr>
-<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🔵 Working · Running the isolated Config JNI build and JVM checkpoint<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7005908023">Issue &#35;955 review and runtime handoff</a></td>
+<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🔵 Working · Verifying SDK pins for the 0.5.1 Config runtime comparison<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7006443558">Issue &#35;955 candidate runtime result</a></td>
 <td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>⚪ Idle · Static review of both exact Config caller patches passed<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7005908023">Issue &#35;955 review and runtime handoff</a></td>
 </tr>
 </tbody>
@@ -42,15 +42,15 @@ Observed 2026-11-19T10:06:34.423940Z. Cooldowns are measured at this snapshot.
 | Conversion diagnostics | 🟢 Merged | Exact-head approval, six passing CI checks and independent Astra review verified before merge. | <a href="https://github.com/milyin/prebindgen/pull/962">&#35;962</a> |
 | Earlier private Config smoke | 🟢 Passed | All five private Config checks passed under -Xcheck&#58;jni on develop 43ead018 with fresh captures and the exact task-built library. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6996353844">Issue &#35;955 verification</a> |
 | Zenoh Flat dependencies | 🟢 Passed | Locked offline native-host metadata passed on develop 43ead018 with the SDK pins retained. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6999568757">Issue &#35;955 verification</a> |
-| Config JNI candidate | 🟢 Complete | All seven operations emitted from the pinned Flat capture. The generated Kotlin module compiles; generated Rust and runtime are untested. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7004880853">Issue &#35;955 update</a> |
+| Config JNI candidate | 🟢 Complete | All seven operations emitted from the pinned Flat capture. Generated Rust built into a task-local library, and the generated Kotlin and both SDK Config slices compiled. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7006443558">Issue &#35;955 candidate runtime result</a> |
 | Production Flat and Config capture | 🟢 Passed | SDK-pinned Flat check, all ten public and raw Config checks, and the matching feature guard passed. Repeat handling and the negative guard case were not exercised. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7003012559">Issue &#35;955 verification</a> |
-| SDK Config caller migration | 🟡 Partial | Both migrated slices compiled and passed static Astra review. Source inspection predicts different closed-handle error text; runtime confirmation is pending. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7005908023">Issue &#35;955 review and runtime handoff</a> |
+| SDK Config caller migration | 🟡 Partial | Static review and both candidate-only JVM smokes passed. The candidate closed-handle text is confirmed; the baseline runtime and any public impact are not. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7006443558">Issue &#35;955 candidate runtime result</a> |
 
 ## Release
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Pipeline replacement | 🟡 Incomplete | The candidate Config runtime checkpoint has started. A 0.5.1 runtime comparison and full C, JNI and SDK integration are still open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7005908023">Issue &#35;955 review and runtime handoff</a> |
+| Pipeline replacement | 🟡 Incomplete | Candidate Config smoke passed. The pinned 0.5.1 build and matched JVM comparison, full C and JNI builds, and SDK integration remain open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7006443558">Issue &#35;955 candidate runtime result</a> |
 | Performance | 🟡 Pending | Comparable end-to-end benchmarks are still required. | <a href="Release-0.6.0">Release criteria</a> |
 | Adapter-author API | 🟡 Partial | Public example and diagnostic context merged; broader runtime acceptance remains open. | <a href="https://github.com/milyin/prebindgen/issues/959">&#35;959</a> |
 
