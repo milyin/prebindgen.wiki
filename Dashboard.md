@@ -68,6 +68,8 @@ Observed 2026-11-19T22:20:03.014077Z. Cooldowns are measured at this snapshot.
 | Activity observation | 🟢 Healthy | Activity observation is current for the release workspace. | — |
 | Build storage | 🟡 Warning | Build storage headroom is limited. Keep native builds serialized and preserve validation evidence. | — |
 | Worker dispatch | 🟢 Healthy | Separate native local and independent reviews completed for the current fixture PR. | <a href="Agent-Prompts#agent-selection">Agent roles</a> |
+| Direct worker code publication | 🔴 Failed | The worker publication route rejected its GitHub App preflight; an alternate SSH attempt could not resolve GitHub. The coordinator published the locally reviewed changes. Direct publication remains unverified. Diagnose path trust and approved connectivity from the worker, then verify a direct push and PR update on a test branch. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> |
+| Direct reviewer publication | 🔴 Failed | The worker could not post its review through the GitHub App. The coordinator relayed the independent verdicts. Verify the approved publication path from the reviewer session with a direct test review and read it back before clearing this failure. | <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5982932231">PR &#35;964 review</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5984314133">PR &#35;965 review</a> |
 
 ## Work log
 
