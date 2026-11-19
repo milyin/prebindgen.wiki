@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-19T07:45:35.824188Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T08:23:56.933861Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -28,7 +28,7 @@ Observed 2026-11-19T07:45:35.824188Z. Cooldowns are measured at this snapshot.
 <table>
 <tbody>
 <tr>
-<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🟢 Complete · Config feature guard compiled; Config-only JNI migration is next<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7003012559">Issue &#35;955 verification</a></td>
+<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🔵 Working · Generating and comparing the isolated seven-operation Config JNI candidate<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7003757267">Issue &#35;955 update</a></td>
 <td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>⚪ Idle · Capture review complete; production JNI review not yet assigned<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/963#pullrequestreview-5966553162">Astra review</a></td>
 </tr>
 </tbody>
@@ -42,7 +42,7 @@ Observed 2026-11-19T07:45:35.824188Z. Cooldowns are measured at this snapshot.
 | Conversion diagnostics | 🟢 Merged | Exact-head approval, six passing CI checks and independent Astra review verified before merge. | <a href="https://github.com/milyin/prebindgen/pull/962">&#35;962</a> |
 | Zenoh Config smoke | 🟢 Passed | All five private Config checks passed under -Xcheck&#58;jni on develop 43ead018 with fresh captures and the exact task-built library. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6996353844">Issue &#35;955 verification</a> |
 | Zenoh Flat dependencies | 🟢 Passed | Locked offline native-host metadata passed on develop 43ead018 with the SDK pins retained. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6999568757">Issue &#35;955 verification</a> |
-| Production Config API map | 🟢 Complete | All seven operations mapped from source. Kotlin member and companion placement, raw-handle access and closed take behavior differ; exact SDK callers and runtime parity are not verified. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7000143279">Issue &#35;955 update</a> |
+| Production Config API map | 🟢 Complete | Both exact SDK callers use companion factories and members; Kotlin also uses a zero-handle constructor fallback. Compatibility is not yet implemented or tested. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7003757267">Issue &#35;955 update</a> |
 | Production Flat and Config capture | 🟢 Passed | SDK-pinned Flat check, all ten public and raw Config checks, and the matching feature guard passed. Repeat handling and the negative guard case were not exercised. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7003012559">Issue &#35;955 verification</a> |
 
 ## Release
