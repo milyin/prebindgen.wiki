@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-19T20:42:00.847556Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T21:05:05.610374Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -28,7 +28,7 @@ Observed 2026-11-19T20:42:00.847556Z. Cooldowns are measured at this snapshot.
 <table>
 <tbody>
 <tr>
-<td><strong>Implementer</strong><br>Model gpt-6.2-sol<br>🔵 Working · Validate the pinned Java SDK against the migrated local JNI composite<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a></td>
+<td><strong>Implementer</strong><br>Model gpt-6.2-sol<br>🔵 Working · Checking the SDK-pinned Flat and JNI chain directly with Cargo<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7022165697">Composite blocker</a></td>
 <td><strong>Independent PR reviewer</strong><br>Model gpt-6.2-astra<br>⚪ Idle · Unassigned; no new PR to review<br>Unzoomed · Cooldown inactive</td>
 </tr>
 </tbody>
@@ -47,13 +47,13 @@ Observed 2026-11-19T20:42:00.847556Z. Cooldowns are measured at this snapshot.
 | SDK Config caller migration | 🟡 Partial | Astra found no supported route to the injected closed handle in the pinned paths reviewed. Both SDKs clone Config for open and borrow it for scout. This was source review; Session and Scout were not executed. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
 | 0.5.1 Config comparator | 🟢 Passed | Isolated native build and both SDK JVM smoke tests passed. Tested public Config cases matched develop; only the injected internal closed-handle diagnostic differed. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
 | Retained callback example | 🟡 Pending | The Kotlin warnings-as-errors regression is fixed. On exact head 698d703, all six applicable hosted checks and independent Astra review passed. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964/checks">Hosted CI</a> · <a href="https://github.com/milyin/prebindgen/commit/698d703c0c86d45c626c0742532a373a8bf79402">Published fix</a> · <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5982932231">Exact-head Astra review</a> |
-| Java SDK local JNI composite | 🔵 Working | A fresh worker is moving beyond the pinned offline settings probe toward a focused public SDK runtime test. No new runtime result yet. | <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7019998593">Settings checkpoint</a> |
+| Java SDK local JNI composite | 🔴 Blocked | Gradle selected the patched local composite in a dry run but could not resolve Kotlin Multiplatform 1.9.0 offline. No JNI library was built and the Java Session test did not run. The direct Cargo check is in progress. | <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7019998593">Settings checkpoint</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7022165697">Gradle dry-run result</a> |
 
 ## Release
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Pipeline replacement | 🟡 Incomplete | The pinned Java SDK settings applied Foojay and selected the local JNI composite offline. The paired Config smoke passed. Full C/JNI and SDK integration, Session/Scout runtime coverage, and comparable benchmarks remain open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7018646644">Source provenance</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7019998593">Pinned Java SDK settings check</a> |
+| Pipeline replacement | 🟡 Incomplete | The paired Config smoke passed. The patched Java/JNI composite is blocked on offline Gradle plugin resolution. Full C/JNI and SDK integration, Session/Scout runtime coverage, and comparable benchmarks remain open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7018646644">Source provenance</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7019998593">Pinned Java SDK settings check</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7022165697">Java composite blocker</a> |
 | Performance | 🟡 Pending | Comparable end-to-end benchmarks are still required. | <a href="Release-0.6.0">Release criteria</a> |
 | Adapter-author API | 🟡 Partial | Public example and diagnostic context merged; broader runtime acceptance remains open. | <a href="https://github.com/milyin/prebindgen/issues/959">&#35;959</a> |
 
