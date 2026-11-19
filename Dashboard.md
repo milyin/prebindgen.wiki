@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-19T12:23:34.547340Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T12:43:26.730600Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -28,8 +28,8 @@ Observed 2026-11-19T12:23:34.547340Z. Cooldowns are measured at this snapshot.
 <table>
 <tbody>
 <tr>
-<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🟡 Pending · PayloadHandler fixture validated locally; awaiting code review<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a></td>
-<td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>🔵 Working · Reviewing the frozen PayloadHandler candidate before publication<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a></td>
+<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🔵 Working · Preparing the locally accepted PayloadHandler patch for publication<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a></td>
+<td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>🟢 Complete · Passed local PayloadHandler review and reproduced both callback checks<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a></td>
 </tr>
 </tbody>
 </table>
@@ -46,7 +46,7 @@ Observed 2026-11-19T12:23:34.547340Z. Cooldowns are measured at this snapshot.
 | Production Flat and Config capture | 🟢 Passed | SDK-pinned Flat check, all ten public and raw Config checks, and the matching feature guard passed. Repeat handling and the negative guard case were not exercised. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7003012559">Issue &#35;955 verification</a> |
 | SDK Config caller migration | 🟡 Partial | Astra found no supported route to the injected closed handle in the pinned paths reviewed. Both SDKs clone Config for open and borrow it for scout. This was source review; Session and Scout were not executed. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
 | 0.5.1 Config comparator | 🟢 Passed | Isolated native build and both SDK JVM smoke tests passed. Tested public Config cases matched develop; only the injected internal closed-handle diagnostic differed. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
-| Retained callback example | 🟡 Pending | The generated Rust/JNI/Kotlin fixture reported the thrown unit callback and still delivered the next payload. The repository boundary suite, including non-unit callback coverage, passed locally. Local review is underway; no PR or hosted CI yet. | <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> |
+| Retained callback example | 🟡 Pending | Astra passed local review of the frozen patch and reproduced both unit and non-unit callback checks under -Xcheck&#58;jni. The implementer resumed publication; no PR or hosted CI at this snapshot. | <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> |
 
 ## Release
 
