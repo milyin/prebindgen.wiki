@@ -1,12 +1,13 @@
 # Dashboard
 
-Observed 2026-11-19T21:55:49.338368Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T22:20:03.014077Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
 | Priority | Action | Links |
 | --- | --- | --- |
 | Blocking | Review PR &#35;964 at 698d703 and explicitly approve it if satisfied. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> |
+| Blocking | Review PR &#35;965 at afdfed8 and explicitly approve it if satisfied. | <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> |
 
 ## Bot status
 
@@ -28,8 +29,8 @@ Observed 2026-11-19T21:55:49.338368Z. Cooldowns are measured at this snapshot.
 <table>
 <tbody>
 <tr>
-<td><strong>Implementer</strong><br>Model gpt-6.2-sol<br>🔵 Working · Fixing the Flat-subset test failure on PR &#35;965<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> · <a href="https://github.com/milyin/prebindgen/pull/965/checks">Hosted CI</a></td>
-<td><strong>Independent PR reviewer</strong><br>Model gpt-6.2-astra<br>🟢 Complete · Requested changes on 0c013ed&#58; the captured fixture constant breaks the Flat-subset test<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5984031731">Exact-head Astra review</a></td>
+<td><strong>Implementer</strong><br>Model gpt-6.2-sol<br>🟢 Complete · Flat-subset correction passed local review and fixture checks; published as afdfed8<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> · <a href="https://github.com/milyin/prebindgen/pull/965/checks">Hosted CI</a> · <a href="https://github.com/milyin/prebindgen/commit/afdfed871eeac29853b5e408a5d8e436a656963a">Published correction</a></td>
+<td><strong>Independent PR reviewer</strong><br>Model gpt-6.2-astra<br>🟢 Complete · Independent Astra review passed on afdfed8; verdict published<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5984314133">Exact-head Astra review</a></td>
 </tr>
 </tbody>
 </table>
@@ -49,7 +50,7 @@ Observed 2026-11-19T21:55:49.338368Z. Cooldowns are measured at this snapshot.
 | Retained callback example | 🟡 Pending | The Kotlin warnings-as-errors regression is fixed. On exact head 698d703, all six applicable hosted checks and independent Astra review passed. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964/checks">Hosted CI</a> · <a href="https://github.com/milyin/prebindgen/commit/698d703c0c86d45c626c0742532a373a8bf79402">Published fix</a> · <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5982932231">Exact-head Astra review</a> |
 | Java SDK local JNI composite | 🔴 Blocked | Gradle selected the patched local composite but could not resolve Kotlin Multiplatform 1.9.0 offline. No Java Session test ran. | <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7019998593">Settings checkpoint</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7022165697">Gradle dry-run result</a> |
 | SDK-pinned Flat and JNI Cargo check | 🔴 Blocked | Flat and capture checks passed. JNI generation advanced past ZenohId.bytes but rejected the fallible KeyExpr constructor for the liveliness subscriber. No production JNI library was built. | <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> |
-| JNI fixed-size array fields | 🔴 Blocked | The fixed-array JVM fixture passed locally. Stable Rust CI rejected the captured ARRAY&#95;RECORD&#95;WIDTH constant in the Flat-subset test; Rust 1.85 was cancelled. The original implementer is fixing CI. No maintainer review requested. | <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> · <a href="https://github.com/milyin/prebindgen/pull/965/checks">Hosted CI</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5984031731">Exact-head Astra review</a> |
+| JNI fixed-size array fields | 🟡 Pending | The focused Flat-subset and JNI JVM checks passed locally. Independent Astra approved afdfed8. All six applicable hosted checks passed. | <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> · <a href="https://github.com/milyin/prebindgen/commit/afdfed871eeac29853b5e408a5d8e436a656963a">Published correction</a> · <a href="https://github.com/milyin/prebindgen/pull/965/checks">Hosted CI</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5984314133">Exact-head Astra review</a> |
 
 ## Release
 
