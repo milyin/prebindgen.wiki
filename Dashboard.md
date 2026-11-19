@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-19T03:43:12.478567Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T04:20:21.164401Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -28,7 +28,7 @@ Observed 2026-11-19T03:43:12.478567Z. Cooldowns are measured at this snapshot.
 <table>
 <tbody>
 <tr>
-<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🔵 Working · Retrying SDK lock retention offline with all ten exact archives verified<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6998995937">Issue &#35;955 retry</a></td>
+<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🔵 Working · Comparing the pinned production Config API with the current JNI adapter API<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6999568757">Issue &#35;955 verification</a></td>
 <td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>⚪ Idle · Capture review complete; production JNI review not yet assigned<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/963#pullrequestreview-5966553162">Astra review</a></td>
 </tr>
 </tbody>
@@ -41,13 +41,13 @@ Observed 2026-11-19T03:43:12.478567Z. Cooldowns are measured at this snapshot.
 | Capture deduplication | 🟢 Merged | Merged into develop as 43ead018 after six passing checks, independent exact-head Astra review and maintainer approval. Issue &#35;1 closed. | <a href="https://github.com/milyin/prebindgen/issues/1#issuecomment-6994888614">Issue &#35;1</a> · <a href="https://github.com/milyin/prebindgen/pull/963">PR &#35;963</a> |
 | Conversion diagnostics | 🟢 Merged | Exact-head approval, six passing CI checks and independent Astra review verified before merge. | <a href="https://github.com/milyin/prebindgen/pull/962">&#35;962</a> |
 | Zenoh Config smoke | 🟢 Passed | All five private Config checks passed under -Xcheck&#58;jni on develop 43ead018 with fresh captures and the exact task-built library. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6996353844">Issue &#35;955 verification</a> |
-| Production Zenoh JNI | 🟡 Pending | The SDK-seeded attempt reproduced all ten downgrades. All ten exact SDK archives now match both lockfiles; one offline retry is active. Locked native-host metadata is conditional on exact pin retention. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6998995937">Issue &#35;955 retry</a> |
+| Zenoh Flat dependencies | 🟢 Passed | The locked offline native-host metadata check passed on develop 43ead018 with all ten previously downgraded SDK pins retained. No production compilation was run. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6999568757">Issue &#35;955 verification</a> |
 
 ## Release
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Pipeline replacement | 🟡 Incomplete | Both SDK lockfiles agree on released Prebindgen 0.5.1 and the same 1.10.2 Flat/JNI pins. Production JNI, C and both SDK integrations remain unverified. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6998995937">Issue &#35;955 retry</a> |
+| Pipeline replacement | 🟡 Incomplete | Both SDK lockfiles agree on released Prebindgen 0.5.1 and the same 1.10.2 Flat/JNI pins. Production JNI, C and both SDK integrations remain unverified. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6999568757">Issue &#35;955 verification</a> |
 | Performance | 🟡 Pending | Comparable end-to-end benchmarks are still required. | <a href="Release-0.6.0">Release criteria</a> |
 | Adapter-author API | 🟡 Partial | Public example and diagnostic context merged; broader runtime acceptance remains open. | <a href="https://github.com/milyin/prebindgen/issues/959">&#35;959</a> |
 
@@ -55,7 +55,7 @@ Observed 2026-11-19T03:43:12.478567Z. Cooldowns are measured at this snapshot.
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Project monitoring | 🔵 Active | Scheduled monitoring is active; the paced budget gate permitted this dependency retry. | — |
+| Project monitoring | 🔵 Active | Scheduled monitoring is active; the paced budget gate permitted the Config API comparison. | — |
 | Activity observation | 🟢 Healthy | Live metadata observation verified at the snapshot; it is not a keyboard feed. | — |
 | Build storage | 🟢 Healthy | About 25 GiB free on the build volume at observation. | — |
 
