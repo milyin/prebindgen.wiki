@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-19T16:48:47Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T17:03:54.513194Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -26,7 +26,7 @@ No task tabs reported.
 | Production Flat and Config capture | 🟢 Passed | SDK-pinned Flat check, all ten public and raw Config checks, and the matching feature guard passed. Repeat handling and the negative guard case were not exercised. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7003012559">Issue &#35;955 verification</a> |
 | SDK Config caller migration | 🟡 Partial | Astra found no supported route to the injected closed handle in the pinned paths reviewed. Both SDKs clone Config for open and borrow it for scout. This was source review; Session and Scout were not executed. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
 | 0.5.1 Config comparator | 🟢 Passed | Isolated native build and both SDK JVM smoke tests passed. Tested public Config cases matched develop; only the injected internal closed-handle diagnostic differed. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
-| Retained callback example | 🔴 Blocked | All six hosted checks pass at cc01205. The Kotlin warnings-as-errors correction remains local; publication was interrupted. A new head needs fresh CI and independent review. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964/checks">Hosted CI</a> · <a href="https://github.com/milyin/prebindgen/pull/964#issuecomment-7010718745">Requested fix</a> |
+| Retained callback example | 🔴 Blocked | All six hosted checks pass at cc01205. The tested Kotlin warnings-as-errors correction is preserved locally and still needs implementer-owned review. Once published, the correction needs fresh CI and independent Astra review. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964/checks">Hosted CI</a> · <a href="https://github.com/milyin/prebindgen/pull/964#issuecomment-7010718745">Requested fix</a> |
 
 ## Release
 
@@ -40,9 +40,10 @@ No task tabs reported.
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Project monitoring | 🔴 Blocked | Scheduled checks are running, but the dedicated release workspace is unavailable. Worker dispatch is paused until the startup owner verifies a fresh workspace. | — |
-| Activity observation | ❔ Unavailable | No activity or cooldown observation is available for the dedicated release workspace. | — |
+| Project monitoring | 🟢 Healthy | Scheduled checks are running and the dedicated release workspace has a verified fresh binding. | — |
+| Activity observation | 🟢 Healthy | Activity observation is current for the release workspace. No managed worker panes are active. | — |
 | Build storage | 🟢 Healthy | Storage is sufficient. The interrupted native builds competed for memory; run memory-heavy builds one at a time. | — |
+| Worker dispatch | 🔴 Blocked | The managed launch path does not yet configure the required implementer-owned native review. No workers were started. | <a href="Agent-Prompts#agent-selection">Agent roles</a> |
 
 ## Work log
 
