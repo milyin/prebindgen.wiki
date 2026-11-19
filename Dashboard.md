@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-19T15:49:56.948456Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T16:48:47Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -40,8 +40,8 @@ No task tabs reported.
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Project monitoring | 🟡 Warning | Scheduled monitoring runs, but no release workers are in the current managed workspace. Recovery is pending. | — |
-| Activity observation | 🟢 Healthy | Live metadata observation verified at the snapshot; it is not a keyboard feed. | — |
+| Project monitoring | 🔴 Blocked | Scheduled checks are running, but the dedicated release workspace is unavailable. Worker dispatch is paused until the startup owner verifies a fresh workspace. | — |
+| Activity observation | ❔ Unavailable | No activity or cooldown observation is available for the dedicated release workspace. | — |
 | Build storage | 🟢 Healthy | Storage is sufficient. The interrupted native builds competed for memory; run memory-heavy builds one at a time. | — |
 
 ## Work log
