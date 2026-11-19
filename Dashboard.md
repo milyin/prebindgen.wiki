@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-19T13:38:37.623792Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T14:03:27.010497Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -12,30 +12,7 @@ Observed 2026-11-19T13:38:37.623792Z. Cooldowns are measured at this snapshot.
 
 🟢 healthy / complete · 🔵 active · 🟡 pending / warning · 🔴 blocked / failed · ⚪ not started / idle · ❔ unknown
 
-### result-output
-
-<table>
-<tbody>
-<tr>
-<td><strong>astra-adapter961</strong><br>Model gpt-6.2-astra<br>⚪ Idle · Adapter example review complete<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/961">&#35;961</a></td>
-<td><strong>sol-pr957-fix</strong><br>Model gpt-6.2-sol<br>⚪ Idle · Result output fix merged<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/957">&#35;957</a></td>
-</tr>
-</tbody>
-</table>
-
-### zenoh-production-jni
-
-<table>
-<tbody>
-<tr>
-<td rowspan="2"><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🔵 Working · Addressing the Kotlin warnings-as-errors regression<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964#issuecomment-7010718745">Requested fix</a></td>
-<td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>⚪ Idle · Independent exact-head fixture review complete<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964#issuecomment-7010718420">Astra review</a></td>
-</tr>
-<tr>
-<td><strong>astra-payload964</strong><br>Model unavailable<br>🔴 Blocked · Startup awaiting folder confirmation; no review assigned<br>Unzoomed · Cooldown inactive</td>
-</tr>
-</tbody>
-</table>
+No task tabs reported.
 
 ## Development
 
@@ -49,7 +26,7 @@ Observed 2026-11-19T13:38:37.623792Z. Cooldowns are measured at this snapshot.
 | Production Flat and Config capture | 🟢 Passed | SDK-pinned Flat check, all ten public and raw Config checks, and the matching feature guard passed. Repeat handling and the negative guard case were not exercised. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7003012559">Issue &#35;955 verification</a> |
 | SDK Config caller migration | 🟡 Partial | Astra found no supported route to the injected closed handle in the pinned paths reviewed. Both SDKs clone Config for open and borrow it for scout. This was source review; Session and Scout were not executed. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
 | 0.5.1 Config comparator | 🟢 Passed | Isolated native build and both SDK JVM smoke tests passed. Tested public Config cases matched develop; only the injected internal closed-handle diagnostic differed. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
-| Retained callback example | In work | Six hosted checks passed on cc01205. Independent Astra review confirmed callback behavior but found a new Kotlin warnings-as-errors failure. Returned to the original implementer before maintainer review. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964/checks">Hosted CI</a> · <a href="https://github.com/milyin/prebindgen/pull/964#issuecomment-7010718420">Review finding</a> |
+| Retained callback example | 🟡 Pending | The Kotlin warnings-as-errors fix passed local perftest compilation and JNI callback checks. It is unpublished and awaiting local review; the six hosted passes are for cc01205 only. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964/checks">Hosted CI</a> · <a href="https://github.com/milyin/prebindgen/pull/964#issuecomment-7010718745">Requested fix</a> |
 
 ## Release
 
