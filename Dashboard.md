@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-19T19:10:10Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T19:33:48.019797Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -32,7 +32,7 @@ No task tabs reported.
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Pipeline replacement | 🟡 Incomplete | Retained Flat and JNI patches apply to the SDK pins. Paired Config smoke passed, and Foojay resolves in an isolated Gradle settings probe. Full C/JNI and SDK integration, Session/Scout runtime coverage and comparable benchmarks remain open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7018646644">Source provenance</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7019363655">Gradle settings probe</a> |
+| Pipeline replacement | 🟡 Incomplete | The pinned Java SDK settings applied Foojay and selected the local JNI composite offline. The paired Config smoke passed. Full C/JNI and SDK integration, Session/Scout runtime coverage, and comparable benchmarks remain open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7018646644">Source provenance</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7019998593">Pinned Java SDK settings check</a> |
 | Performance | 🟡 Pending | Comparable end-to-end benchmarks are still required. | <a href="Release-0.6.0">Release criteria</a> |
 | Adapter-author API | 🟡 Partial | Public example and diagnostic context merged; broader runtime acceptance remains open. | <a href="https://github.com/milyin/prebindgen/issues/959">&#35;959</a> |
 
@@ -40,7 +40,7 @@ No task tabs reported.
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Project monitoring | 🟢 Healthy | Monitoring recovered after two preflight failures. The release workspace has a verified fresh binding; the current scheduled pass reached coordination. | — |
+| Project monitoring | 🟢 Healthy | Scheduled coordination sees the verified release workspace. | — |
 | Activity observation | 🟢 Healthy | Activity observation is current for the release workspace. No managed worker panes are active. | — |
 | Build storage | 🟢 Healthy | Storage is sufficient. The interrupted native builds competed for memory; run memory-heavy builds one at a time. | — |
 | Worker dispatch | 🔴 Blocked | The managed launch path does not yet configure the required implementer-owned native review. No workers were started. | <a href="Agent-Prompts#agent-selection">Agent roles</a> |
