@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-19T11:37:54.710549Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T12:02:24.222106Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -28,8 +28,8 @@ Observed 2026-11-19T11:37:54.710549Z. Cooldowns are measured at this snapshot.
 <table>
 <tbody>
 <tr>
-<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🟢 Complete · Completed the isolated 0.5.1 native build and both Config JVM comparisons<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a></td>
-<td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>🔵 Working · Reviewing public Config handle reachability and scoping the next Session and Scout lifecycle checks<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a></td>
+<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🔵 Working · Restoring the retained PayloadHandler JNI and Kotlin example in an isolated worktree<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a></td>
+<td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>🟢 Complete · Paired Config source review complete; available for local review of the fixture when ready<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Paired Config results</a> · <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a></td>
 </tr>
 </tbody>
 </table>
@@ -44,14 +44,15 @@ Observed 2026-11-19T11:37:54.710549Z. Cooldowns are measured at this snapshot.
 | Zenoh Flat dependencies | 🟢 Passed | Locked offline native-host metadata passed on develop 43ead018 with the SDK pins retained. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6999568757">Issue &#35;955 verification</a> |
 | Config JNI candidate | 🟢 Complete | All seven operations emitted from the pinned Flat capture. Generated Rust built into a task-local library, and the generated Kotlin and both SDK Config slices compiled. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7006443558">Issue &#35;955 candidate runtime result</a> |
 | Production Flat and Config capture | 🟢 Passed | SDK-pinned Flat check, all ten public and raw Config checks, and the matching feature guard passed. Repeat handling and the negative guard case were not exercised. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7003012559">Issue &#35;955 verification</a> |
-| SDK Config caller migration | 🟡 Partial | Both Config caller slices passed static review and the paired runtime cases. The public reachability of the differing internal closed-handle message remains unverified. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
+| SDK Config caller migration | 🟡 Partial | Astra found no supported route to the injected closed handle in the pinned paths reviewed. Both SDKs clone Config for open and borrow it for scout. This was source review; Session and Scout were not executed. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
 | 0.5.1 Config comparator | 🟢 Passed | Isolated native build and both SDK JVM smoke tests passed. Tested public Config cases matched develop; only the injected internal closed-handle diagnostic differed. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
+| Retained callback example | 🔵 Working | First fixture candidate in progress. It targets unit exception reporting and continued payload delivery through generated Rust and Kotlin. No candidate or PR reviewed yet. | <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> |
 
 ## Release
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Pipeline replacement | 🟡 Incomplete | Paired Config smoke tests passed for both SDKs. Public ownership and lifecycle checks, full C and JNI migration, and both SDK integration suites remain open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
+| Pipeline replacement | 🟡 Incomplete | Paired Config smoke passed in both SDKs. Public Session and Scout lifecycle, full C and JNI migration, and both SDK integration suites still require execution. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
 | Performance | 🟡 Pending | Comparable end-to-end benchmarks are still required. | <a href="Release-0.6.0">Release criteria</a> |
 | Adapter-author API | 🟡 Partial | Public example and diagnostic context merged; broader runtime acceptance remains open. | <a href="https://github.com/milyin/prebindgen/issues/959">&#35;959</a> |
 
