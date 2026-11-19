@@ -9,6 +9,7 @@
     - [0.6.0 criteria](Release-0.6.0)
   - Process
     - [Development process](Development-Process)
+    - [Agent roles and prompts](Agent-Prompts)
     - [Operations](Operations)
   - Integration setup
     - [milyin-hermes GitHub App](GitHub-App-Installation)

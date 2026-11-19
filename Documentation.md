@@ -9,7 +9,8 @@ Process, release requirements, and discussion proposals are maintained separatel
 ## Process documentation
 
 - [Development process](Development-Process): issue selection, assignments, implementation, review, approval, and publication.
-- [Operations](Operations): half-hour cron, Herdr recovery, budget pacing, system-resource management, and communication.
+- [Agent roles and reusable prompts](Agent-Prompts): authoritative agents/models, end-to-end implementation assignments, implementer-requested local review and separate independent PR review.
+- [Operations](Operations): 15-minute release-manager cron, Herdr recovery, budget pacing, system-resource management, and communication.
 
 ## Integration setup
 

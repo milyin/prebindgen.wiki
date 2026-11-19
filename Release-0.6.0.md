@@ -14,7 +14,7 @@ Release baseline: `develop`. Published API baseline for comparison: `main` / 0.5
 1. Replace 0.5.1 in the `zenoh-flat` → `zenoh-flat-jni` → `zenoh-kotlin` and `zenoh-java` pipeline while preserving the fixed external APIs above. Adapt the intermediate layers and SDK internals as needed, rather than reproducing the old generated API. Verify actual generated/native boundaries and downstream tests, and document the internal migration.
 2. No performance degradation in comparable end-to-end measurements. Record revisions, build mode, payloads, warmup, repeated samples, and variation; distinguish results from untested expectations.
 3. Offer clean, meaningful concepts and an understandable, usable API for language-adapter authors. Include a working minimal adapter and documented paths to richer conversions, ownership, errors, and unsupported features.
-4. Latest-head applicable CI passes and independent `gpt-6-astra` review is complete before requesting Michael's review. Recheck queued PRs; failing CI returns them to agent work. Michael must then review and explicitly approve the current head before merge, with all gates checked again at merge time.
+4. The implementer obtains local code-review acceptance before publishing the PR; the coordinator then requests a separate independent review of its exact published head from another agent/context. Use the [wiki agent/model policy and review template](Agent-Prompts). Latest-head applicable CI and independent PR review must pass before requesting Michael's review. Recheck queued PRs; failing CI returns them to agent work. Michael must then review and explicitly approve the current head before merge, with all gates checked again at merge time.
 
 ## Required evidence
 

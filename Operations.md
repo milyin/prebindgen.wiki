@@ -4,7 +4,7 @@ This page documents the operating process. Current health and execution status a
 
 ## Monitoring policy
 
-Check every half hour. Prefer cheap deterministic checks; wake the manager model for changed state, completed or blocked workers, new maintainer feedback, health threshold crossings, and useful final-budget-window work. Avoid duplicate jobs, overlapping manager ticks and repetitive notifications.
+Check every 15 minutes. Prefer cheap deterministic checks; wake the coordinator model for changed state, review requests, completed or blocked workers, new maintainer feedback, health threshold crossings, and useful final-budget-window work. Avoid duplicate jobs, overlapping manager ticks and repetitive notifications.
 
 Use a native Hermes cron job, not a long-lived timer tab. The monitor first checks the configured Herdr server and project workspace, starting the server headlessly and creating a project workspace if needed. A live but incompatible server is a blocker, not permission to stop or replace it.
 
@@ -14,11 +14,13 @@ The monitored PR snapshot includes check/status results as well as the head revi
 
 ## Worker completion notifications
 
-Codex's approved **Stop** hook records a durable, project-scoped completion receipt containing metadata only. It requests an early run of the existing background project manager; a lightweight **script-only dispatcher checks every minute** to handle queued or busy handoffs without invoking a model. The manager is scheduled for the next gateway tick rather than waiting for the next half-hour occurrence. Gateway availability and current work can affect latency.
+Codex's approved **Stop** hook records a durable, project-scoped completion receipt containing metadata only. It requests an early run of the existing background project manager; a lightweight **script-only dispatcher checks every minute** to handle queued or busy handoffs without invoking a model. The manager is scheduled for the next gateway tick rather than waiting for the next 15-minute occurrence. Gateway availability and current work can affect latency.
 
-Duplicate receipts are coalesced. If the manager is busy, receipts remain queued; a paused manager stays paused, and the normal budget gate still applies. The half-hour check remains a reconciliation fallback.
+Duplicate receipts are coalesced. If the manager is busy, receipts remain queued; a paused manager stays paused, and the normal budget gate still applies. The 15-minute check remains a reconciliation fallback.
 
-The manager reads the native worker's final report, checks the relevant artifacts and CI/review state, and acknowledges only the receipts it actually handled. A Stop event can represent blocked or incomplete work; it does not certify success or waive Michael's approval.
+The coordinator reads the native worker's report and checks external PR, review and CI state, acknowledging only handled receipts. Trust agents to own their implementation and testing; do not routinely repeat their investigation, test suite or exhaustive artifact checks. Investigate contradictory evidence or concrete failures. A Stop event may be a local-review request or blocked/incomplete work, not task completion or a waiver of Michael's approval.
+
+The implementer initiates local review using the [wiki template](Agent-Prompts#code-review-prompt). If its existing capabilities cannot reach the reviewer, Hermes forwards the filled request through guarded controls and relays the verdict. After the implementer publishes its locally accepted PR, Hermes requests an independent review from another agent/context using the same template with stage POST_PR. A local review is never relabeled as that independent PR review.
 
 New or resumed Codex sessions load the configured hook. When updating an older session, preserve its native conversation and approved model/sandbox settings and resume only at a safe idle checkpoint. Review and trust only the intended completion hook, leaving Herdr's existing integration intact. Workers finish with a clear DONE/BLOCKED report; routine acknowledgment turns must not create notification loops.
 
