@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-19T01:41:58.773573Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-19T01:45:42.041993Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -28,7 +28,7 @@ Observed 2026-11-19T01:41:58.773573Z. Cooldowns are measured at this snapshot.
 <table>
 <tbody>
 <tr>
-<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🔵 Working · Checking offline resolution against the Java and Kotlin SDK pins<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6997059017">Issue &#35;955</a></td>
+<td><strong>sol-audit959</strong><br>Model gpt-6.2-sol<br>🔴 Blocked · Finished offline preflight; waiting for the exact SDK-pinned Zenoh commit<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6997059017">Issue &#35;955</a> · <a href="https://github.com/eclipse-zenoh/zenoh/commit/076437647e88ffd12ea58606a162fa46b096a5b2">Exact Zenoh pin</a></td>
 <td><strong>astra-diagnostics959</strong><br>Model gpt-6.2-astra<br>⚪ Idle · Capture review complete; production JNI review not yet assigned<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/963#pullrequestreview-5966553162">Astra review</a></td>
 </tr>
 </tbody>
@@ -41,7 +41,7 @@ Observed 2026-11-19T01:41:58.773573Z. Cooldowns are measured at this snapshot.
 | Capture deduplication | 🟢 Merged | Merged into develop as 43ead018 after six passing checks, independent exact-head Astra review and maintainer approval. Issue &#35;1 closed. | <a href="https://github.com/milyin/prebindgen/issues/1#issuecomment-6994888614">Issue &#35;1</a> · <a href="https://github.com/milyin/prebindgen/pull/963">PR &#35;963</a> |
 | Conversion diagnostics | 🟢 Merged | Exact-head approval, six passing CI checks and independent Astra review verified before merge. | <a href="https://github.com/milyin/prebindgen/pull/962">&#35;962</a> |
 | Zenoh Config smoke | 🟢 Passed | All five private Config checks passed under -Xcheck&#58;jni on develop 43ead018 with fresh captures and the exact task-built library. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6996353844">Issue &#35;955 verification</a> |
-| Production Zenoh JNI | 🔵 Working | The historical 1.9 diagnostic stopped before compilation. The new preflight checks the actual SDK-pinned 1.10.2 inputs before porting the JNI build script. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6997059017">Issue &#35;955</a> |
+| Production Zenoh JNI | 🔴 Blocked | Both SDK pins verified; exact Zenoh/Zenoh-ext commit 0764376 is missing from offline Cargo. No lock update, metadata run or build for the new tuple. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-6997059017">Issue &#35;955</a> · <a href="https://github.com/eclipse-zenoh/zenoh/commit/076437647e88ffd12ea58606a162fa46b096a5b2">Exact Zenoh pin</a> |
 
 ## Release
 
