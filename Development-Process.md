@@ -35,9 +35,11 @@ Managed task tabs contain two to four panes, with coder/reviewer grouped logical
 There are two separate agent review stages:
 
 1. **Implementer-requested local review before publication.** The implementer asks the local reviewer, addresses findings and obtains acceptance of the current candidate before pushing the branch and opening/updating the PR.
-2. **Coordinator-requested independent PR review after publication.** Hermes asks another agent/context, distinct from the implementer and the local reviewer, to review the exact published head. Local acceptance does not satisfy this second stage.
+2. **Coordinator-requested independent PR review after publication.** Hermes asks another agent/context, distinct from the implementer and the local reviewer, to review the exact published head and add its comments to the PR. Local acceptance does not satisfy this second stage.
 
-Use the [wiki review template and role table](Agent-Prompts) for both stages. Findings go back to the implementer; material changes need renewed applicable review. Every PR requires independent review of its current head and passing applicable latest-head CI **before it is presented as ready for Michael's review/approval**, not merely before merge. Michael's explicit approval remains an additional merge gate.
+Use the [wiki review template and role table](Agent-Prompts) for both stages. Hermes assesses the significance of agent and human review comments and decides whether to propose the PR for Michael's review or request corrections. Record why optional suggestions are nonblocking; do not blindly require every suggestion or ignore a significant defect. Honor Michael's explicit requested changes or ask him to clarify.
+
+For corrections, use the short [address-review-comments template](Agent-Prompts#address-review-comments-prompt) in the original implementer's window/conversation whenever possible. Preserve its task context; if it is busy or human-controlled, wait for a safe checkpoint rather than reset it or start a duplicate fixer. Resume its saved conversation if its window is unavailable. Material changes need renewed applicable review. Every PR requires independent review of its current head, no unresolved blocking findings and passing applicable latest-head CI **before it is presented as ready for Michael's review/approval**. Michael's explicit approval remains an additional merge gate.
 
 ### CI gate for the human review queue
 

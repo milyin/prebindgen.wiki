@@ -20,9 +20,27 @@ Please implement {{TASK}}. Ask {{LOCAL_REVIEWER}} for a local code review, addre
 
 ### Code-review prompt
 
+For local changes:
+
 ```text
 Please review {{CHANGE_OR_PR}} against {{TASK}} and report any issues.
 ```
+
+For the final PR reviewer:
+
+```text
+Please review {{PR}} against {{TASK}} and add your comments to the PR.
+```
+
+### Address review comments prompt
+
+```text
+Please address these review comments on {{PR}}: {{COMMENTS}}. Update the PR when ready.
+```
+
+Use the third template for selected agent or human review comments, preferably in the original implementer's window/conversation so its task context is retained. Do not reset that conversation for routine review fixes.
+
+The coordinator judges which findings warrant changes before Michael's review and which are nonblocking, and records that decision. Do not automatically turn every suggestion into a blocking fix. Michael's explicit change requests must be addressed or clarified. Keep existing CI, review and approval requirements; if uncertain, leave the agent idle and ask Michael.
 
 The implementer requests local review before publishing. After publication, the coordinator requests independent PR review from another agent. Existing release and merge requirements remain in the [development process](Development-Process) and [release criteria](Release-0.6.0), not duplicated in each prompt.
 
