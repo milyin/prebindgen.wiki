@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-20T08:25:09.412268Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-20T08:48:18.292763Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -18,7 +18,7 @@ Observed 2026-11-20T08:25:09.412268Z. Cooldowns are measured at this snapshot.
 <tbody>
 <tr>
 <td><strong>Shell</strong> · <code>w1:p1</code><br>Model unavailable<br>⚪ Unassigned · No task assigned<br>Unzoomed · Cooldown inactive</td>
-<td><strong>Codex</strong> · <code>w1:p2 #955</code><br>Model gpt-6.2-sol<br>🔵 Working · Checking which retained generator and consumer changes are needed to reproduce the release candidate from published develop<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7034303805">Java throughput follow-up</a></td>
+<td><strong>Codex</strong> · <code>w1:p2 #955</code><br>Model gpt-6.2-sol<br>🔵 Working · Consolidating the pinned Flat, JNI, Java and Kotlin patches for clean replay and separate local review<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7034738769">Issue &#35;955 source audit</a></td>
 </tr>
 </tbody>
 </table>
@@ -42,13 +42,14 @@ Observed 2026-11-20T08:25:09.412268Z. Cooldowns are measured at this snapshot.
 | Pinned Java SDK integration | 🟢 Passed | The SDK compiled offline; the Session reuse case and 15 encoding, key-expression and query tests passed with JNI checking. The exact loaded native library was verified. Local Astra review found no remaining correctness blockers; patches remain local. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7032718927">Issue &#35;955 Java SDK result</a> |
 | Pinned Kotlin SDK integration | 🟢 Passed | Offline compilation and 72 focused Linux JVM tests passed with the exact local JNI pair, including Session, Scout and a deferred-query regression. Local Astra review accepted the patch; it remains local and normal Maven builds need the matching JNI artifact. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033110603">Issue &#35;955 Kotlin SDK result</a> |
 | Pinned native C consumer | 🟢 Passed | All three C tests passed in default and unstable builds, and all ten examples linked in both. Pub/sub ran without Valgrind. Local Astra review accepted the Flat and C consumer patches; they remain local. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033502344">Issue &#35;955 C consumer result</a> |
+| Downstream source provenance | 🟡 Partial | The retained Java benchmark generator matches PR &#35;965 at a725755. Published develop alone cannot reproduce it. The Flat, JNI and SDK patches are still local and need clean replay as one pinned source set. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7034738769">Issue &#35;955 source audit</a> · <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> |
 
 ## Release
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Pipeline replacement | 🟡 Incomplete | Paired Config smoke, the pinned JNI host build, focused Java and Kotlin runtime tests, and representative C tests passed. Broader SDK coverage, matching published artifacts and comparable benchmarks remain open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Paired 0.5.1 Config result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7032718927">Java SDK result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033110603">Kotlin SDK result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033502344">Issue &#35;955 C consumer result</a> |
-| Performance | 🟡 Partial | Across 36 paired Java loopback trials, the median paired changes versus 0.5.1 were &#43;4.71% at 64 B, −0.84% at 256 B, and &#43;5.78% at 4,096 B. Variation was wide in both directions. The local candidate was not the published develop tip; the no-regression gate remains open. | <a href="Release-0.6.0">Release criteria</a> · <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033910928">Issue &#35;955 Java throughput pilot</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7034303805">36-pair Java throughput follow-up</a> |
+| Pipeline replacement | 🟡 Incomplete | Focused Java, Kotlin and C tests passed on their recorded inputs. Reproducible downstream patch sets, a matching JNI bundle from the final generator and broader runtime coverage remain open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Paired 0.5.1 Config result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7032718927">Java SDK result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033110603">Kotlin SDK result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033502344">Issue &#35;955 C consumer result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7034738769">Issue &#35;955 source audit</a> |
+| Performance | 🟡 Partial | Across 36 paired Java loopback trials, median changes versus 0.5.1 were &#43;4.71% at 64 B, −0.84% at 256 B, and &#43;5.78% at 4,096 B. The generator matched PR &#35;965 at a725755, not the final combined tree. Wide variation leaves the no-regression gate open. | <a href="Release-0.6.0">Release criteria</a> · <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033910928">Issue &#35;955 Java throughput pilot</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7034303805">36-pair Java throughput follow-up</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7034738769">Issue &#35;955 source audit</a> |
 | Adapter-author API | 🟡 Partial | Public example and diagnostic context merged; broader runtime acceptance remains open. | <a href="https://github.com/milyin/prebindgen/issues/959">&#35;959</a> |
 
 ## Health
