@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-20T02:01:40.749113Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-20T02:44:52.699091Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -12,16 +12,7 @@ Observed 2026-11-20T02:01:40.749113Z. Cooldowns are measured at this snapshot.
 
 🟢 healthy / complete · 🔵 active · 🟡 pending / warning · 🔴 blocked / failed · ⚪ not started / idle · ❔ unknown
 
-### PR &#35;965 fixed-array review fixes
-
-<table>
-<tbody>
-<tr>
-<td><strong>Implementer</strong> · <code>w1:p2</code><br>Model unavailable<br>🔴 Blocked · Folder-trust prompt prevented startup; no assignment started<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5985903906">Exact-head Astra findings</a></td>
-<td><strong>Independent PR reviewer</strong> · <code>w1:p3</code><br>Model unavailable<br>🔴 Blocked · Unassigned startup client; independent review awaits a corrected head<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a></td>
-</tr>
-</tbody>
-</table>
+No task tabs reported.
 
 ## Development
 
@@ -55,7 +46,7 @@ Observed 2026-11-20T02:01:40.749113Z. Cooldowns are measured at this snapshot.
 | Project monitoring | 🟢 Healthy | Scheduled coordination sees the verified release workspace. | — |
 | Activity observation | 🟢 Healthy | Activity observation is current for the release workspace. | — |
 | Build storage | 🟢 Healthy | The latest guarded sweep removed 19 verified regenerable build directories, reclaiming 10.61 GiB and raising free space from 10.14 to 20.75 GiB. Kept 74 unclassified outputs, 9 with local changes, 5 on protected branches, 5 with evidence or unsafe content, and 4 on unverified branches. No critical pressure remains. | — |
-| Worker dispatch | 🔴 Failed | The exact task clone is not trusted, and the guard cannot cancel the unassigned startup clients. Recover through guarded controls, then verify a fresh implementer starts the assigned turn. | <a href="https://github.com/milyin/prebindgen/wiki/Agent-Prompts/4af68309a5e9b7c8da6bc9d1a24d430b5164918c">Agent-Prompts revision</a> |
+| Worker dispatch | 🔴 Failed | The current workspace has no active worker. The standalone PR task checkout still lacks verified folder trust. Confirm trust and verify that a fresh implementer starts the assigned turn before clearing this failure. | <a href="https://github.com/milyin/prebindgen/wiki/Agent-Prompts/4af68309a5e9b7c8da6bc9d1a24d430b5164918c">Agent-Prompts revision</a> |
 | Direct worker code publication | 🔴 Failed | The worker App launcher rejected publication before authentication. Verify a direct authenticated worker push to clear this failure; the coordinator published the accepted tree in the meantime. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> |
 | Direct reviewer publication | 🔴 Failed | Direct publication of the a725755 Astra review failed before authentication. The coordinator relayed the findings; clear only after an authenticated direct reviewer post is verified in the current network-enabled profile. | <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5982932231">PR &#35;964 review</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5984314133">PR &#35;965 review</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5985903906">Exact-head Astra findings</a> |
 | Direct worker Gradle composite | 🔴 Failed | Worker Gradle stopped at socket creation. A separate coordinator-side dry run reached project configuration but did not repair the worker path. Verify socket creation and composite configuration in the approved worker sandbox before clearing this failure. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7022165697">Worker failure</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7024806893">Coordinator preflight</a> |
