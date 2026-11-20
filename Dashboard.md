@@ -1,35 +1,24 @@
 # Dashboard
 
-Observed 2026-11-20T00:37:34.266438Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-20T00:59:51.486202Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
 | Priority | Action | Links |
 | --- | --- | --- |
-| — | Nothing requires attention. | — |
+| Blocking | Inspect and approve Codex folder trust in the implementer pane of PR &#35;965 fixed-array review fixes to unblock dispatch. | <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> |
 
 ## Bot status
 
 🟢 healthy / complete · 🔵 active · 🟡 pending / warning · 🔴 blocked / failed · ⚪ not started / idle · ❔ unknown
 
-### PR &#35;964 Kotlin warning
+### PR &#35;965 fixed-array review fixes
 
 <table>
 <tbody>
 <tr>
-<td><strong>Implementer</strong> · <code>w1:p2</code><br>Model gpt-6.2-sol<br>🟢 Complete · Retained callback fixture and Kotlin warning fix merged into develop<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/commit/698d703c0c86d45c626c0742532a373a8bf79402">Published fix</a> · <a href="https://github.com/milyin/prebindgen/commit/a09d44ff8dc4661c920220737cb7060ea6c595bf">Merge commit</a></td>
-<td><strong>Independent PR reviewer</strong> · <code>w1:p3</code><br>Model gpt-6.2-astra<br>🟢 Complete · Independent Astra review passed on 698d703; verdict published<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5982932231">Exact-head Astra review</a></td>
-</tr>
-</tbody>
-</table>
-
-### Issue &#35;955 Java SDK composite
-
-<table>
-<tbody>
-<tr>
-<td><strong>Implementer</strong> · <code>w1:p4</code><br>Model gpt-6.2-sol<br>🟢 Complete · Locally reviewed ByteArray revision delivered through the coordinator; pinned JNI still stops at KeyExpr generation<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> · <a href="https://github.com/milyin/prebindgen/commit/a72575569b5c54b7637b0ff6151513e0c86f73c6">Published ByteArray revision</a></td>
-<td><strong>Independent PR reviewer</strong> · <code>w1:p5</code><br>Model gpt-6.2-astra<br>🔵 Working · Independent Astra review of the published ByteArray revision a725755<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> · <a href="https://github.com/milyin/prebindgen/commit/a72575569b5c54b7637b0ff6151513e0c86f73c6">Published ByteArray revision</a> · <a href="https://github.com/milyin/prebindgen/pull/965/checks">Hosted CI</a></td>
+<td><strong>Implementer</strong> · <code>w1:p2</code><br>Model unavailable<br>🔴 Blocked · Assignment not sent; awaiting Codex folder trust<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5985903906">Exact-head Astra findings</a></td>
+<td><strong>Independent PR reviewer</strong> · <code>w1:p3</code><br>Model unavailable<br>🔴 Blocked · Unassigned; folder trust pending and no corrected PR head yet<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a></td>
 </tr>
 </tbody>
 </table>
@@ -49,7 +38,7 @@ Observed 2026-11-20T00:37:34.266438Z. Cooldowns are measured at this snapshot.
 | Retained callback example | 🟢 Merged | Merged into develop as a09d44f after Michael approved 698d703 and all six checks and independent Astra review passed on that head. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964/checks">Hosted CI</a> · <a href="https://github.com/milyin/prebindgen/commit/698d703c0c86d45c626c0742532a373a8bf79402">Published fix</a> · <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5982932231">Exact-head Astra review</a> · <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5984978222">Maintainer approval</a> · <a href="https://github.com/milyin/prebindgen/commit/a09d44ff8dc4661c920220737cb7060ea6c595bf">Merge commit</a> |
 | Java SDK local JNI composite | 🔴 Blocked | The patched local JNI composite resolved Kotlin Multiplatform 1.9.0 and Android Gradle Plugin 7.4.2 offline. Configuration stopped at Dokka Javadoc 2.0.0. No Java Session test ran. | <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7019998593">Settings checkpoint</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7022165697">Gradle dry-run result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7024299979">Gradle preflight result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7024806893">Android plugin preflight</a> |
 | SDK-pinned Flat and JNI Cargo check | 🔴 Blocked | Flat and capture checks passed. JNI generation advanced past ZenohId.bytes but rejected the fallible KeyExpr constructor for the liveliness subscriber. No production JNI library was built. | <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> |
-| JNI fixed-size array fields | 🟡 Pending | Fixed-size and variable byte sequences now default to ByteArray. Fixed lengths are checked, and functions can explicitly use lists. Six hosted checks passed on a725755; independent review is in progress. | <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> · <a href="https://github.com/milyin/prebindgen/commit/a72575569b5c54b7637b0ff6151513e0c86f73c6">Published ByteArray revision</a> · <a href="https://github.com/milyin/prebindgen/pull/965/checks">Hosted CI</a> · <a href="https://github.com/eclipse-zenoh/zenoh-flat-jni/blob/a6aeb3b3559b40dbb4de644f525920230e8771c2/kotlin/generated/io/zenoh/jni/config.kt#L46">0.5.1 production binding</a> |
+| JNI fixed-size array fields | 🔴 Blocked | Six hosted checks passed on a725755. Astra requested two fixes&#58; validate fixed widths before copying and preserve borrowed inputs. The PR is not ready for maintainer review. | <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> · <a href="https://github.com/milyin/prebindgen/commit/a72575569b5c54b7637b0ff6151513e0c86f73c6">Published ByteArray revision</a> · <a href="https://github.com/milyin/prebindgen/pull/965/checks">Hosted CI</a> · <a href="https://github.com/eclipse-zenoh/zenoh-flat-jni/blob/a6aeb3b3559b40dbb4de644f525920230e8771c2/kotlin/generated/io/zenoh/jni/config.kt#L46">0.5.1 production binding</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5985903906">Exact-head Astra findings</a> |
 
 ## Release
 
@@ -66,9 +55,9 @@ Observed 2026-11-20T00:37:34.266438Z. Cooldowns are measured at this snapshot.
 | Project monitoring | 🟢 Healthy | Scheduled coordination sees the verified release workspace. | — |
 | Activity observation | 🟢 Healthy | Activity observation is current for the release workspace. | — |
 | Build storage | 🔴 Blocked | Build storage headroom is critical. New heavyweight builds are deferred; existing source and validation evidence are preserved. | — |
-| Worker dispatch | 🟢 Healthy | The scoped completion receipt was received for the implementer. The independent Astra reviewer started an exact-head review using the published role policy. | <a href="Agent-Prompts#agent-selection">Agent roles</a> |
+| Worker dispatch | 🔴 Blocked | A fresh commit-enabled pair was provisioned. Native folder trust is required before the implementer can start; no old conversations were resumed. | <a href="https://github.com/milyin/prebindgen/wiki/Agent-Prompts/4af68309a5e9b7c8da6bc9d1a24d430b5164918c">Agent-Prompts revision</a> |
 | Direct worker code publication | 🔴 Failed | The worker App launcher rejected publication before authentication. Verify a direct authenticated worker push to clear this failure; the coordinator published the accepted tree in the meantime. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> |
-| Direct reviewer publication | 🔴 Failed | Native shell networking was restored in the read-only reviewer profile. No authenticated worker review post has been verified after the network change. | <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5982932231">PR &#35;964 review</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5984314133">PR &#35;965 review</a> |
+| Direct reviewer publication | 🔴 Failed | Direct publication of the a725755 Astra review failed before authentication. The coordinator relayed the findings; clear only after an authenticated direct reviewer post is verified in the current network-enabled profile. | <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5982932231">PR &#35;964 review</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5984314133">PR &#35;965 review</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5985903906">Exact-head Astra findings</a> |
 | Direct worker Gradle composite | 🔴 Failed | Worker Gradle stopped at socket creation. A separate coordinator-side dry run reached project configuration but did not repair the worker path. Verify socket creation and composite configuration in the approved worker sandbox before clearing this failure. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7022165697">Worker failure</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7024806893">Coordinator preflight</a> |
 | Native Codex shell networking | 🟢 Passed | Fresh implementer, commit-capable implementer and independent reviewer sessions each reached GitHub over HTTPS directly from the sandboxed shell. Filesystem restrictions remained in place. The custom publication tool was removed. | — |
 
