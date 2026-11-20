@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-20T02:44:52.699091Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-20T03:12:54.457845Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -12,7 +12,16 @@ Observed 2026-11-20T02:44:52.699091Z. Cooldowns are measured at this snapshot.
 
 🟢 healthy / complete · 🔵 active · 🟡 pending / warning · 🔴 blocked / failed · ⚪ not started / idle · ❔ unknown
 
-No task tabs reported.
+### Zenoh Java Gradle preflight
+
+<table>
+<tbody>
+<tr>
+<td><strong>Shell</strong> · <code>w1:p1</code><br>Model unavailable<br>⚪ Unassigned · No task assigned<br>Unzoomed · Cooldown inactive</td>
+<td><strong>Codex</strong> · <code>w1:p2 #955</code><br>Model gpt-6.2-sol<br>🔵 Working · Verify pinned Java and local JNI Gradle configuration<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a></td>
+</tr>
+</tbody>
+</table>
 
 ## Development
 
@@ -27,7 +36,7 @@ No task tabs reported.
 | SDK Config caller migration | 🟡 Partial | Astra found no supported route to the injected closed handle in the pinned paths reviewed. Both SDKs clone Config for open and borrow it for scout. This was source review; Session and Scout were not executed. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
 | 0.5.1 Config comparator | 🟢 Passed | Isolated native build and both SDK JVM smoke tests passed. Tested public Config cases matched develop; only the injected internal closed-handle diagnostic differed. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
 | Retained callback example | 🟢 Merged | Merged into develop as a09d44f after Michael approved 698d703 and all six checks and independent Astra review passed on that head. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964/checks">Hosted CI</a> · <a href="https://github.com/milyin/prebindgen/commit/698d703c0c86d45c626c0742532a373a8bf79402">Published fix</a> · <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5982932231">Exact-head Astra review</a> · <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5984978222">Maintainer approval</a> · <a href="https://github.com/milyin/prebindgen/commit/a09d44ff8dc4661c920220737cb7060ea6c595bf">Merge commit</a> |
-| Java SDK local JNI composite | 🔴 Blocked | The patched local JNI composite resolved Kotlin Multiplatform 1.9.0 and Android Gradle Plugin 7.4.2 offline. Configuration stopped at Dokka Javadoc 2.0.0. No Java Session test ran. | <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7019998593">Settings checkpoint</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7022165697">Gradle dry-run result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7024299979">Gradle preflight result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7024806893">Android plugin preflight</a> |
+| Java SDK local JNI composite | 🔵 Working | A fresh worker is testing the pinned local composite directly. The coordinator-side run reached Dokka Javadoc 2.0.0; the worker path and any Java Session result remain unverified. | <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7019998593">Settings checkpoint</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7022165697">Gradle dry-run result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7024299979">Gradle preflight result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7024806893">Android plugin preflight</a> |
 | SDK-pinned Flat and JNI Cargo check | 🔴 Blocked | Flat and capture checks passed. JNI generation advanced past ZenohId.bytes but rejected the fallible KeyExpr constructor for the liveliness subscriber. No production JNI library was built. | <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> |
 | JNI fixed-size array fields | 🔴 Blocked | All six checks passed and Michael approved a725755. Astra still requires width validation before copying and preservation of borrowed inputs. No merge; fixes need fresh review and approval. | <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> · <a href="https://github.com/milyin/prebindgen/commit/a72575569b5c54b7637b0ff6151513e0c86f73c6">Published ByteArray revision</a> · <a href="https://github.com/milyin/prebindgen/pull/965/checks">Hosted CI</a> · <a href="https://github.com/eclipse-zenoh/zenoh-flat-jni/blob/a6aeb3b3559b40dbb4de644f525920230e8771c2/kotlin/generated/io/zenoh/jni/config.kt#L46">0.5.1 production binding</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5985903906">Exact-head Astra findings</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5986126501">Maintainer approval of a725755</a> |
 
@@ -46,7 +55,7 @@ No task tabs reported.
 | Project monitoring | 🟢 Healthy | Scheduled coordination sees the verified release workspace. | — |
 | Activity observation | 🟢 Healthy | Activity observation is current for the release workspace. | — |
 | Build storage | 🟢 Healthy | The latest guarded sweep removed 19 verified regenerable build directories, reclaiming 10.61 GiB and raising free space from 10.14 to 20.75 GiB. Kept 74 unclassified outputs, 9 with local changes, 5 on protected branches, 5 with evidence or unsafe content, and 4 on unverified branches. No critical pressure remains. | — |
-| Worker dispatch | 🔴 Failed | The current workspace has no active worker. The standalone PR task checkout still lacks verified folder trust. Confirm trust and verify that a fresh implementer starts the assigned turn before clearing this failure. | <a href="https://github.com/milyin/prebindgen/wiki/Agent-Prompts/4af68309a5e9b7c8da6bc9d1a24d430b5164918c">Agent-Prompts revision</a> |
+| Worker dispatch | 🔴 Failed | The standalone PR &#35;965 checkout still lacks verified folder trust. Clear only after a fresh commit-capable implementer starts the assigned turn there. The separate linked-worktree Gradle diagnostic did start. | <a href="https://github.com/milyin/prebindgen/wiki/Agent-Prompts/4af68309a5e9b7c8da6bc9d1a24d430b5164918c">Agent-Prompts revision</a> |
 | Direct worker code publication | 🔴 Failed | The worker App launcher rejected publication before authentication. Verify a direct authenticated worker push to clear this failure; the coordinator published the accepted tree in the meantime. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> |
 | Direct reviewer publication | 🔴 Failed | Direct publication of the a725755 Astra review failed before authentication. The coordinator relayed the findings; clear only after an authenticated direct reviewer post is verified in the current network-enabled profile. | <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5982932231">PR &#35;964 review</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5984314133">PR &#35;965 review</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5985903906">Exact-head Astra findings</a> |
 | Direct worker Gradle composite | 🔴 Failed | Worker Gradle stopped at socket creation. A separate coordinator-side dry run reached project configuration but did not repair the worker path. Verify socket creation and composite configuration in the approved worker sandbox before clearing this failure. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7022165697">Worker failure</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7024806893">Coordinator preflight</a> |
