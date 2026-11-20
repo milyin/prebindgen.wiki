@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-20T03:56:30.648598Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-20T04:19:37.320960Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -12,13 +12,13 @@ Observed 2026-11-20T03:56:30.648598Z. Cooldowns are measured at this snapshot.
 
 🟢 healthy / complete · 🔵 active · 🟡 pending / warning · 🔴 blocked / failed · ⚪ not started / idle · ❔ unknown
 
-### Zenoh Java Gradle preflight
+### Zenoh JNI KeyExpr diagnosis
 
 <table>
 <tbody>
 <tr>
 <td><strong>Shell</strong> · <code>w1:p1</code><br>Model unavailable<br>⚪ Unassigned · No task assigned<br>Unzoomed · Cooldown inactive</td>
-<td><strong>Codex</strong> · <code>w1:p2 #955</code><br>Model gpt-6.2-sol<br>⚪ Idle · Offline Session test task graph verified; native build still blocked<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7029933032">Direct worker task-graph verification</a></td>
+<td><strong>Codex</strong> · <code>w1:p2 #955</code><br>Model gpt-6.2-sol<br>🔵 Working · Diagnosing the fallible KeyExpr constructor that blocks pinned JNI generation<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7029933032">Direct worker task-graph verification</a></td>
 </tr>
 </tbody>
 </table>
