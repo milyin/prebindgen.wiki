@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-20T08:03:22.240906Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-20T08:25:09.412268Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -18,7 +18,7 @@ Observed 2026-11-20T08:03:22.240906Z. Cooldowns are measured at this snapshot.
 <tbody>
 <tr>
 <td><strong>Shell</strong> · <code>w1:p1</code><br>Model unavailable<br>⚪ Unassigned · No task assigned<br>Unzoomed · Cooldown inactive</td>
-<td><strong>Codex</strong> · <code>w1:p2 #955</code><br>Model gpt-6.2-sol<br>🔵 Working · Repeating the Java SDK throughput comparison across payload sizes with the verified release libraries<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033910928">Issue &#35;955 Java throughput pilot</a></td>
+<td><strong>Codex</strong> · <code>w1:p2 #955</code><br>Model gpt-6.2-sol<br>🔵 Working · Checking which retained generator and consumer changes are needed to reproduce the release candidate from published develop<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7034303805">Java throughput follow-up</a></td>
 </tr>
 </tbody>
 </table>
@@ -48,7 +48,7 @@ Observed 2026-11-20T08:03:22.240906Z. Cooldowns are measured at this snapshot.
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
 | Pipeline replacement | 🟡 Incomplete | Paired Config smoke, the pinned JNI host build, focused Java and Kotlin runtime tests, and representative C tests passed. Broader SDK coverage, matching published artifacts and comparable benchmarks remain open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Paired 0.5.1 Config result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7032718927">Java SDK result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033110603">Kotlin SDK result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033502344">Issue &#35;955 C consumer result</a> |
-| Performance | 🟡 Partial | The paired Java pilot measured 464,947 versus 464,222 messages/s &#40;candidate &#43;0.16%&#41;. Variation across three pairs was much larger; the release no-regression gate remains open. A larger payload and trial sweep is active. | <a href="Release-0.6.0">Release criteria</a> · <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033910928">Issue &#35;955 Java throughput pilot</a> |
+| Performance | 🟡 Partial | Across 36 paired Java loopback trials, the median paired changes versus 0.5.1 were &#43;4.71% at 64 B, −0.84% at 256 B, and &#43;5.78% at 4,096 B. Variation was wide in both directions. The local candidate was not the published develop tip; the no-regression gate remains open. | <a href="Release-0.6.0">Release criteria</a> · <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033910928">Issue &#35;955 Java throughput pilot</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7034303805">36-pair Java throughput follow-up</a> |
 | Adapter-author API | 🟡 Partial | Public example and diagnostic context merged; broader runtime acceptance remains open. | <a href="https://github.com/milyin/prebindgen/issues/959">&#35;959</a> |
 
 ## Health
