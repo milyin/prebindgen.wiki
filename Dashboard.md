@@ -17,8 +17,8 @@ Observed 2026-11-20T00:37:34.266438Z. Cooldowns are measured at this snapshot.
 <table>
 <tbody>
 <tr>
-<td><strong>Implementer</strong><br>Model gpt-6.2-sol<br>🟢 Complete · Retained callback fixture and Kotlin warning fix merged into develop<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/commit/698d703c0c86d45c626c0742532a373a8bf79402">Published fix</a> · <a href="https://github.com/milyin/prebindgen/commit/a09d44ff8dc4661c920220737cb7060ea6c595bf">Merge commit</a></td>
-<td><strong>Independent PR reviewer</strong><br>Model gpt-6.2-astra<br>🟢 Complete · Independent Astra review passed on 698d703; verdict published<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5982932231">Exact-head Astra review</a></td>
+<td><strong>Implementer</strong> · <code>w1:p2</code><br>Model gpt-6.2-sol<br>🟢 Complete · Retained callback fixture and Kotlin warning fix merged into develop<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/commit/698d703c0c86d45c626c0742532a373a8bf79402">Published fix</a> · <a href="https://github.com/milyin/prebindgen/commit/a09d44ff8dc4661c920220737cb7060ea6c595bf">Merge commit</a></td>
+<td><strong>Independent PR reviewer</strong> · <code>w1:p3</code><br>Model gpt-6.2-astra<br>🟢 Complete · Independent Astra review passed on 698d703; verdict published<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5982932231">Exact-head Astra review</a></td>
 </tr>
 </tbody>
 </table>
@@ -28,8 +28,8 @@ Observed 2026-11-20T00:37:34.266438Z. Cooldowns are measured at this snapshot.
 <table>
 <tbody>
 <tr>
-<td><strong>Implementer</strong><br>Model gpt-6.2-sol<br>🟢 Complete · Locally reviewed ByteArray revision delivered through the coordinator; pinned JNI still stops at KeyExpr generation<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> · <a href="https://github.com/milyin/prebindgen/commit/a72575569b5c54b7637b0ff6151513e0c86f73c6">Published ByteArray revision</a></td>
-<td><strong>Independent PR reviewer</strong><br>Model gpt-6.2-astra<br>🔵 Working · Independent Astra review of the published ByteArray revision a725755<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> · <a href="https://github.com/milyin/prebindgen/commit/a72575569b5c54b7637b0ff6151513e0c86f73c6">Published ByteArray revision</a> · <a href="https://github.com/milyin/prebindgen/pull/965/checks">Hosted CI</a></td>
+<td><strong>Implementer</strong> · <code>w1:p4</code><br>Model gpt-6.2-sol<br>🟢 Complete · Locally reviewed ByteArray revision delivered through the coordinator; pinned JNI still stops at KeyExpr generation<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> · <a href="https://github.com/milyin/prebindgen/commit/a72575569b5c54b7637b0ff6151513e0c86f73c6">Published ByteArray revision</a></td>
+<td><strong>Independent PR reviewer</strong> · <code>w1:p5</code><br>Model gpt-6.2-astra<br>🔵 Working · Independent Astra review of the published ByteArray revision a725755<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> · <a href="https://github.com/milyin/prebindgen/commit/a72575569b5c54b7637b0ff6151513e0c86f73c6">Published ByteArray revision</a> · <a href="https://github.com/milyin/prebindgen/pull/965/checks">Hosted CI</a></td>
 </tr>
 </tbody>
 </table>
