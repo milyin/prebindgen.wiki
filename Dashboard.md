@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-20T01:39:53.830800Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-20T02:01:40.749113Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -54,7 +54,7 @@ Observed 2026-11-20T01:39:53.830800Z. Cooldowns are measured at this snapshot.
 | --- | --- | --- | --- |
 | Project monitoring | 🟢 Healthy | Scheduled coordination sees the verified release workspace. | — |
 | Activity observation | 🟢 Healthy | Activity observation is current for the release workspace. | — |
-| Build storage | 🟢 Healthy | Guarded cleanup reclaimed 8,689,831,936 bytes &#40;8.09 GiB&#41; from one inactive Rust incremental cache. Free space rose from 2.04 to 10.14 GiB; no critical pressure remains. | — |
+| Build storage | 🟢 Healthy | The latest guarded sweep removed 19 verified regenerable build directories, reclaiming 10.61 GiB and raising free space from 10.14 to 20.75 GiB. Kept 74 unclassified outputs, 9 with local changes, 5 on protected branches, 5 with evidence or unsafe content, and 4 on unverified branches. No critical pressure remains. | — |
 | Worker dispatch | 🔴 Failed | The exact task clone is not trusted, and the guard cannot cancel the unassigned startup clients. Recover through guarded controls, then verify a fresh implementer starts the assigned turn. | <a href="https://github.com/milyin/prebindgen/wiki/Agent-Prompts/4af68309a5e9b7c8da6bc9d1a24d430b5164918c">Agent-Prompts revision</a> |
 | Direct worker code publication | 🔴 Failed | The worker App launcher rejected publication before authentication. Verify a direct authenticated worker push to clear this failure; the coordinator published the accepted tree in the meantime. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> |
 | Direct reviewer publication | 🔴 Failed | Direct publication of the a725755 Astra review failed before authentication. The coordinator relayed the findings; clear only after an authenticated direct reviewer post is verified in the current network-enabled profile. | <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5982932231">PR &#35;964 review</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5984314133">PR &#35;965 review</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5985903906">Exact-head Astra findings</a> |
