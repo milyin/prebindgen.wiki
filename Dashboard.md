@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-20T07:18:04.699401Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-20T07:39:42.671078Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -18,7 +18,7 @@ Observed 2026-11-20T07:18:04.699401Z. Cooldowns are measured at this snapshot.
 <tbody>
 <tr>
 <td><strong>Shell</strong> · <code>w1:p1</code><br>Model unavailable<br>⚪ Unassigned · No task assigned<br>Unzoomed · Cooldown inactive</td>
-<td><strong>Codex</strong> · <code>w1:p2 #955</code><br>Model gpt-6.2-sol<br>🔵 Working · Building the pinned native C consumer and checking representative runtime tests<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033110603">Kotlin SDK result</a></td>
+<td><strong>Codex</strong> · <code>w1:p2 #955</code><br>Model gpt-6.2-sol<br>🔵 Working · Comparing Java SDK pub/sub throughput with the pinned 0.5.1 baseline<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033502344">Issue &#35;955 C consumer result</a></td>
 </tr>
 </tbody>
 </table>
@@ -41,13 +41,14 @@ Observed 2026-11-20T07:18:04.699401Z. Cooldowns are measured at this snapshot.
 | JNI fixed-size array fields | 🔴 Blocked | All six checks passed and Michael approved a725755. Astra still requires width validation before copying and preservation of borrowed inputs. No merge; fixes need fresh review and approval. | <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> · <a href="https://github.com/milyin/prebindgen/commit/a72575569b5c54b7637b0ff6151513e0c86f73c6">Published ByteArray revision</a> · <a href="https://github.com/milyin/prebindgen/pull/965/checks">Hosted CI</a> · <a href="https://github.com/eclipse-zenoh/zenoh-flat-jni/blob/a6aeb3b3559b40dbb4de644f525920230e8771c2/kotlin/generated/io/zenoh/jni/config.kt#L46">0.5.1 production binding</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5985903906">Exact-head Astra findings</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5986126501">Maintainer approval of a725755</a> |
 | Pinned Java SDK integration | 🟢 Passed | The SDK compiled offline; the Session reuse case and 15 encoding, key-expression and query tests passed with JNI checking. The exact loaded native library was verified. Local Astra review found no remaining correctness blockers; patches remain local. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7032718927">Issue &#35;955 Java SDK result</a> |
 | Pinned Kotlin SDK integration | 🟢 Passed | Offline compilation and 72 focused Linux JVM tests passed with the exact local JNI pair, including Session, Scout and a deferred-query regression. Local Astra review accepted the patch; it remains local and normal Maven builds need the matching JNI artifact. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033110603">Issue &#35;955 Kotlin SDK result</a> |
+| Pinned native C consumer | 🟢 Passed | All three C tests passed in default and unstable builds, and all ten examples linked in both. Pub/sub ran without Valgrind. Local Astra review accepted the Flat and C consumer patches; they remain local. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033502344">Issue &#35;955 C consumer result</a> |
 
 ## Release
 
 | Item | Status | Detail | Links |
 | --- | --- | --- | --- |
-| Pipeline replacement | 🟡 Incomplete | Paired Config smoke, pinned JNI host build, and focused Java and Kotlin runtime tests passed. Kotlin coverage includes Scout. Native C validation is in progress; broader SDK coverage, matching published artifacts and comparable benchmarks remain open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Paired 0.5.1 Config result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7032718927">Java SDK result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033110603">Kotlin SDK result</a> |
-| Performance | 🟡 Pending | Comparable end-to-end benchmarks are still required. | <a href="Release-0.6.0">Release criteria</a> |
+| Pipeline replacement | 🟡 Incomplete | Paired Config smoke, the pinned JNI host build, focused Java and Kotlin runtime tests, and representative C tests passed. Broader SDK coverage, matching published artifacts and comparable benchmarks remain open. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Paired 0.5.1 Config result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7032718927">Java SDK result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033110603">Kotlin SDK result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7033502344">Issue &#35;955 C consumer result</a> |
+| Performance | 🔵 Working | A matched release-build Java SDK throughput pilot against 0.5.1 is in progress. No comparative result yet. | <a href="Release-0.6.0">Release criteria</a> · <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> |
 | Adapter-author API | 🟡 Partial | Public example and diagnostic context merged; broader runtime acceptance remains open. | <a href="https://github.com/milyin/prebindgen/issues/959">&#35;959</a> |
 
 ## Health
