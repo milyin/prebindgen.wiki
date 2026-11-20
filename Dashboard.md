@@ -1,6 +1,6 @@
 # Dashboard
 
-Observed 2026-11-20T05:26:03.995848Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-20T05:46:53.223896Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
@@ -12,13 +12,13 @@ Observed 2026-11-20T05:26:03.995848Z. Cooldowns are measured at this snapshot.
 
 🟢 healthy / complete · 🔵 active · 🟡 pending / warning · 🔴 blocked / failed · ⚪ not started / idle · ❔ unknown
 
-### Zenoh JNI KeyExpr diagnosis
+### Zenoh JNI QueryCallback migration
 
 <table>
 <tbody>
 <tr>
 <td><strong>Shell</strong> · <code>w1:p1</code><br>Model unavailable<br>⚪ Unassigned · No task assigned<br>Unzoomed · Cooldown inactive</td>
-<td><strong>Codex</strong> · <code>w1:p2 #955</code><br>Model gpt-6.2-sol<br>⚪ Idle · ZenohId generation passed. The full JNI build stopped at the borrowed query callback payload; next checkpoint queued<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7029933032">Direct worker task-graph verification</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7030596629">Issue &#35;955 generation checkpoint</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7030921464">Issue &#35;955 generation result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7031254742">Issue &#35;955 native build result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7031300976">Issue &#35;955 query payload checkpoint</a></td>
+<td><strong>Codex</strong> · <code>w1:p2 #955</code><br>Model gpt-6.2-sol<br>🔵 Working · Adapting the borrowed query payload in the pinned JNI candidate while preserving callback lifetime and SDK behavior<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7031300976">Query payload checkpoint</a></td>
 </tr>
 </tbody>
 </table>
@@ -37,7 +37,7 @@ Observed 2026-11-20T05:26:03.995848Z. Cooldowns are measured at this snapshot.
 | 0.5.1 Config comparator | 🟢 Passed | Isolated native build and both SDK JVM smoke tests passed. Tested public Config cases matched develop; only the injected internal closed-handle diagnostic differed. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7007982401">Issue &#35;955 paired Config result</a> |
 | Retained callback example | 🟢 Merged | Merged into develop as a09d44f after Michael approved 698d703 and all six checks and independent Astra review passed on that head. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/964/checks">Hosted CI</a> · <a href="https://github.com/milyin/prebindgen/commit/698d703c0c86d45c626c0742532a373a8bf79402">Published fix</a> · <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5982932231">Exact-head Astra review</a> · <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5984978222">Maintainer approval</a> · <a href="https://github.com/milyin/prebindgen/commit/a09d44ff8dc4661c920220737cb7060ea6c595bf">Merge commit</a> |
 | Java SDK local JNI composite | 🟡 Partial | The worker directly resolved the JVM test classpath and verified the offline Session test task graph against the pinned local JNI composite. Native build and test actions were skipped in the guarded replay. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7029933032">Direct worker task-graph verification</a> |
-| SDK-pinned Flat and JNI Cargo check | 🔴 Blocked | Flat compiled and the pinned build got past the KeyExpr, Selector and ZenohId errors. It now stops in QueryCallback generation at the borrowed query&#95;get&#95;payload result. No JNI library or SDK runtime result. | <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7030596629">Issue &#35;955 generation checkpoint</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7030921464">Issue &#35;955 generation result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7031254742">Issue &#35;955 native build result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7031300976">Issue &#35;955 query payload checkpoint</a> |
+| SDK-pinned Flat and JNI Cargo check | 🔵 Working | The previous locked build passed KeyExpr, Selector and ZenohId generation but stopped at the borrowed query payload in QueryCallback. The worker is adapting that conversion; no JNI library or SDK runtime result is verified. | <a href="https://github.com/milyin/prebindgen/issues/955">Issue &#35;955</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7030596629">Issue &#35;955 generation checkpoint</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7030921464">Issue &#35;955 generation result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7031254742">Issue &#35;955 native build result</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7031300976">Issue &#35;955 query payload checkpoint</a> |
 | JNI fixed-size array fields | 🔴 Blocked | All six checks passed and Michael approved a725755. Astra still requires width validation before copying and preservation of borrowed inputs. No merge; fixes need fresh review and approval. | <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> · <a href="https://github.com/milyin/prebindgen/commit/a72575569b5c54b7637b0ff6151513e0c86f73c6">Published ByteArray revision</a> · <a href="https://github.com/milyin/prebindgen/pull/965/checks">Hosted CI</a> · <a href="https://github.com/eclipse-zenoh/zenoh-flat-jni/blob/a6aeb3b3559b40dbb4de644f525920230e8771c2/kotlin/generated/io/zenoh/jni/config.kt#L46">0.5.1 production binding</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5985903906">Exact-head Astra findings</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5986126501">Maintainer approval of a725755</a> |
 
 ## Release
