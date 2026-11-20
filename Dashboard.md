@@ -1,12 +1,12 @@
 # Dashboard
 
-Observed 2026-11-20T00:59:51.486202Z. Cooldowns are measured at this snapshot.
+Observed 2026-11-20T01:20:47.464198Z. Cooldowns are measured at this snapshot.
 
 ## Needs Michael's attention
 
 | Priority | Action | Links |
 | --- | --- | --- |
-| Blocking | Inspect and approve Codex folder trust in the implementer pane of PR &#35;965 fixed-array review fixes to unblock dispatch. | <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> |
+| — | Nothing requires attention. | — |
 
 ## Bot status
 
@@ -17,8 +17,8 @@ Observed 2026-11-20T00:59:51.486202Z. Cooldowns are measured at this snapshot.
 <table>
 <tbody>
 <tr>
-<td><strong>Implementer</strong> · <code>w1:p2</code><br>Model unavailable<br>🔴 Blocked · Assignment not sent; awaiting Codex folder trust<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5985903906">Exact-head Astra findings</a></td>
-<td><strong>Independent PR reviewer</strong> · <code>w1:p3</code><br>Model unavailable<br>🔴 Blocked · Unassigned; folder trust pending and no corrected PR head yet<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a></td>
+<td><strong>Implementer</strong> · <code>w1:p2</code><br>Model unavailable<br>🔴 Blocked · No assignment started; the coordinator is handling startup recovery<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5985903906">Exact-head Astra findings</a></td>
+<td><strong>Independent PR reviewer</strong> · <code>w1:p3</code><br>Model unavailable<br>🔴 Blocked · No assignment; independent review waits for a corrected PR head<br>Unzoomed · Cooldown inactive<br><a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a></td>
 </tr>
 </tbody>
 </table>
@@ -55,7 +55,7 @@ Observed 2026-11-20T00:59:51.486202Z. Cooldowns are measured at this snapshot.
 | Project monitoring | 🟢 Healthy | Scheduled coordination sees the verified release workspace. | — |
 | Activity observation | 🟢 Healthy | Activity observation is current for the release workspace. | — |
 | Build storage | 🔴 Blocked | Build storage headroom is critical. New heavyweight builds are deferred; existing source and validation evidence are preserved. | — |
-| Worker dispatch | 🔴 Blocked | A fresh commit-enabled pair was provisioned. Native folder trust is required before the implementer can start; no old conversations were resumed. | <a href="https://github.com/milyin/prebindgen/wiki/Agent-Prompts/4af68309a5e9b7c8da6bc9d1a24d430b5164918c">Agent-Prompts revision</a> |
+| Worker dispatch | 🔴 Failed | The implementer did not reach a ready prompt. The coordinator is handling recovery; clear after a verified fresh worker starts the assigned turn. | <a href="https://github.com/milyin/prebindgen/wiki/Agent-Prompts/4af68309a5e9b7c8da6bc9d1a24d430b5164918c">Agent-Prompts revision</a> |
 | Direct worker code publication | 🔴 Failed | The worker App launcher rejected publication before authentication. Verify a direct authenticated worker push to clear this failure; the coordinator published the accepted tree in the meantime. | <a href="https://github.com/milyin/prebindgen/pull/964">PR &#35;964</a> · <a href="https://github.com/milyin/prebindgen/pull/965">PR &#35;965</a> |
 | Direct reviewer publication | 🔴 Failed | Direct publication of the a725755 Astra review failed before authentication. The coordinator relayed the findings; clear only after an authenticated direct reviewer post is verified in the current network-enabled profile. | <a href="https://github.com/milyin/prebindgen/pull/964#pullrequestreview-5982932231">PR &#35;964 review</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5984314133">PR &#35;965 review</a> · <a href="https://github.com/milyin/prebindgen/pull/965#pullrequestreview-5985903906">Exact-head Astra findings</a> |
 | Direct worker Gradle composite | 🔴 Failed | Worker Gradle stopped at socket creation. A separate coordinator-side dry run reached project configuration but did not repair the worker path. Verify socket creation and composite configuration in the approved worker sandbox before clearing this failure. | <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7022165697">Worker failure</a> · <a href="https://github.com/milyin/prebindgen/issues/955#issuecomment-7024806893">Coordinator preflight</a> |
